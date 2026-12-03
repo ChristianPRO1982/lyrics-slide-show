@@ -1,3 +1,10 @@
+# [3.8.0](https://github.com/ChristianPRO1982/lyrics-slide-show/compare/v3.7.3...v3.8.0) (2026-12-03)
+
+
+### Features
+
+* add song duplication functionality with user confirmation and metadata handling ([8095782](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/8095782278bb649d91a72266e1771c4125917475))
+
 ## [3.7.3](https://github.com/ChristianPRO1982/lyrics-slide-show/compare/v3.7.2...v3.7.3) (2026-10-14)
 
 
