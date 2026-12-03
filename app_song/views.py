@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from django.contrib import messages
 from django.core.paginator import EmptyPage, Paginator
-from django.db import IntegrityError, connection, transaction
+from django.db import DatabaseError, IntegrityError, connection, transaction
 from django.db.models import Count
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -14,6 +14,7 @@ from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import ngettext
 
 from app_group.services import get_member_id_from_user, get_selected_group_state
 from app_main.lyrics import (
@@ -76,6 +77,7 @@ metadata_logger = logging.getLogger("app_song.metadata")
 SONG_DESCRIPTION_SUMMARY_LENGTH = 180
 SONG_PAGE_SUMMARY_MAX_LENGTH = 100
 SONG_CATALOGUE_PAGE_SIZE = 50
+MAX_SONG_COPIES = 10
 DEFAULT_VERSE_MAX_LINES = 10
 DEFAULT_VERSE_MAX_CHARS = 50
 BLOCK_FIELD_PATTERN = re.compile(r"^blocks\[(?P<row>[^\]]+)\]\[(?P<field>[a-z_]+)\]$")
@@ -1189,6 +1191,76 @@ def _update_song_from_form(song: Song, request: HttpRequest) -> None:
         messages.info(request, status_message)
 
 
+@transaction.atomic
+def _duplicate_song(source: Song, count: int) -> None:
+    relations = (
+        (Verse, list(source.verses.values(
+            "num", "num_verse", "chorus", "chorus_like", "followed",
+            "notcontinuenumbering", "text", "prefix",
+        ))),
+        (SongLink, list(source.links.values("link", "type"))),
+        (SongGenre, list(source.genre_relations.values("genre_id"))),
+        (SongArtist, list(source.artist_relations.values("artist_id"))),
+        (SongBand, list(source.band_relations.values("band_id"))),
+    )
+    fields = {
+        "description": source.description,
+        "licensed": source.licensed,
+        "slide_display_mode": source.slide_display_mode,
+        "status": SongStatus.NOT_VALIDATED,
+    }
+    max_length = Song._meta.get_field("title").max_length
+    copy_number = 0
+    for _copy in range(count):
+        created = False
+        while not created:
+            copy_number += 1
+            suffix = f" - COPIE {copy_number}"
+            title = source.title[:max_length - len(suffix)].rstrip() + suffix
+            # The unique constraint also protects against concurrent requests.
+            copy, created = Song.objects.get_or_create(
+                title=title, subtitle=source.subtitle, defaults=fields
+            )
+        for model, rows in relations:
+            model.objects.bulk_create([model(song=copy, **row) for row in rows])
+
+
+def _handle_song_duplication(request: HttpRequest) -> HttpResponse:
+    if not _is_authenticated(request.user):
+        raise Http404
+    source_id = request.POST.get("song_id", "")
+    if not re.fullmatch(r"[0-9]{1,10}", source_id):
+        raise Http404
+    source = get_object_or_404(Song, pk=int(source_id))
+    if not _can_read_song(request.user, source):
+        raise Http404
+
+    return_url = reverse("songs")
+    if request.GET:
+        return_url += f"?{request.GET.urlencode()}"
+    count = request.POST.get("copy_count")
+    if count not in {str(number) for number in range(1, MAX_SONG_COPIES + 1)}:
+        messages.error(request, _("Choisissez un nombre de copies entre 1 et 10."))
+        return redirect(return_url)
+
+    count = int(count)
+    try:
+        _duplicate_song(source, count)
+    except DatabaseError:
+        logging.getLogger(__name__).exception("Failed to duplicate song %s", source.pk)
+        messages.error(request, _("Impossible de dupliquer le chant pour le moment."))
+    else:
+        messages.success(
+            request,
+            ngettext(
+                "%(count)d copie du chant a été créée.",
+                "%(count)d copies du chant ont été créées.",
+                count,
+            ) % {"count": count},
+        )
+    return redirect(return_url)
+
+
 def _handle_song_post(request: HttpRequest, redirect_url: str) -> HttpResponse:
     action = request.POST.get("action")
     if action == "create_song":
@@ -1248,6 +1320,8 @@ def songs(request: HttpRequest) -> HttpResponse:
     )
 
     if request.method == "POST":
+        if request.POST.get("action") == "duplicate_song":
+            return _handle_song_duplication(request)
         return _handle_song_post(request, "songs")
 
     favorites_quick = bool(member_id and _is_truthy(request.GET.get("favorites_quick")))
@@ -1351,6 +1425,7 @@ def songs(request: HttpRequest) -> HttpResponse:
             "can_use_advanced_search": _is_authenticated(request.user),
             "can_use_rule_violations_quick": _is_moderator(request.user),
             "can_create_song": _is_authenticated(request.user),
+            "max_song_copies": MAX_SONG_COPIES,
             "can_use_moderation_quick": bool(
                 _is_moderator(request.user) and moderation_search_results.results
             ),

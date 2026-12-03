@@ -463,6 +463,52 @@
         });
     });
 
+    const duplicateSongForm = document.querySelector("[data-song-duplicate-form]");
+    if (duplicateSongForm && messageBox) {
+        const options = Array.from({ length: Number(duplicateSongForm.dataset.maxCopies) }, (_, index) => {
+            const count = String(index + 1);
+            return { value: count, label: count };
+        });
+        let duplicating = false;
+        window.addEventListener("pageshow", () => { duplicating = false; });
+        document.querySelectorAll("[data-song-duplicate]").forEach((button) => {
+            button.addEventListener("click", async () => {
+                if (duplicating) {
+                    return;
+                }
+                duplicating = true;
+                button.closest("[data-song-compact-options]")
+                    ?.querySelector("[data-song-compact-options-toggle]")?.focus();
+                const result = await messageBox.show({
+                    title: label("duplicateTitle"),
+                    messageMarkdown: label("duplicateMessage"),
+                    showCloseButton: false,
+                    initialFocus: "first-field",
+                    enterButtonId: "duplicate",
+                    escapeButtonId: "cancel",
+                    fields: [{
+                        id: "count",
+                        label: label("duplicateCountLabel"),
+                        type: "select",
+                        value: "1",
+                        options,
+                    }],
+                    buttons: [
+                        { id: "duplicate", label: label("duplicateSubmitLabel"), tone: "success" },
+                        { id: "cancel", label: label("createCancelLabel"), tone: "neutral" },
+                    ],
+                });
+                if (result.buttonId !== "duplicate") {
+                    duplicating = false;
+                    return;
+                }
+                duplicateSongForm.elements.namedItem("song_id").value = button.dataset.songDuplicate;
+                duplicateSongForm.elements.namedItem("copy_count").value = result.values.count;
+                duplicateSongForm.submit();
+            });
+        });
+    }
+
     const correctionForm = document.getElementById("song-correction-form");
     const correctionMessageField = correctionForm
         ? correctionForm.querySelector('input[name="message"]')

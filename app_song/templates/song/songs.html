@@ -397,6 +397,11 @@
                             <a class="song-action-link site-action site-action--primary" href="{{ item.display_url }}">{% trans "Afficher" %}</a>
                             {% if item.can_edit %}
                                 <a class="song-action-link site-action site-action--primary" href="{{ item.modify_url }}">{% trans "Modifier" %}</a>
+                            {% endif %}
+                            {% if can_create_song %}
+                                <button type="button" class="song-action-link site-action site-action--primary" data-song-duplicate="{{ item.song.song_id }}">{% trans "Dupliquer" %}</button>
+                            {% endif %}
+                            {% if item.can_edit %}
                                 <form method="post" class="song-delete-form" data-song-delete-form data-song-title="{{ item.title_complete_with_tags }}">
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="delete_song">
@@ -460,6 +465,11 @@
                                     <a class="site-floating-action song-compact-options-link" href="{{ item.display_url }}">{% trans "Afficher" %}</a>
                                     {% if item.can_edit %}
                                         <a class="site-floating-action song-compact-options-link" href="{{ item.modify_url }}">{% trans "Modifier" %}</a>
+                                    {% endif %}
+                                    {% if can_create_song %}
+                                        <button type="button" class="site-floating-action song-compact-options-link song-compact-options-button" data-song-duplicate="{{ item.song.song_id }}">{% trans "Dupliquer" %}</button>
+                                    {% endif %}
+                                    {% if item.can_edit %}
                                         <form method="post" class="song-delete-form song-compact-options-form" data-song-delete-form data-song-title="{{ item.title_complete_with_tags }}">
                                             {% csrf_token %}
                                             <input type="hidden" name="action" value="delete_song">
@@ -537,6 +547,12 @@
 
     {% if can_create_song %}
         {{ song_identity_pairs|json_script:"song-existing-identities" }}
+        <form method="post" data-song-duplicate-form data-max-copies="{{ max_song_copies }}" hidden>
+            {% csrf_token %}
+            <input type="hidden" name="action" value="duplicate_song">
+            <input type="hidden" name="song_id">
+            <input type="hidden" name="copy_count">
+        </form>
         <form method="post" class="song-create-hidden-form" data-song-create-form hidden>
             {% csrf_token %}
             <input type="hidden" name="action" value="create_song">

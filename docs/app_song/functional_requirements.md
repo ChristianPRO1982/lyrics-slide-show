@@ -45,6 +45,13 @@ Normalisation actuelle :
 - avec refrain actif, le mode `verses_by_pairs` est rabattu vers `chorus_then_parallel`
 - la valeur par défaut est `single`
 
+## Duplication depuis la recherche
+
+- Tout utilisateur connecté peut dupliquer un chant qu’il peut lire, quel que soit son statut. La duplication est disponible depuis `/songs/`.
+- Une demande crée de 1 à 10 chants en une transaction. Chaque copie reprend le sous-titre, la description, la licence, le mode d’affichage, les blocs et leurs options, les URL et leurs types, ainsi que les associations aux genres, artistes et groupes.
+- Chaque copie commence en statut `0`, sans demande de correction, favori ni association aux animations.
+- Le titre se termine par ` - COPIE N`. Le serveur prend les premiers numéros disponibles à partir de 1 pour le couple titre et sous-titre. Il raccourcit le titre source au besoin pour que le suffixe tienne dans les 255 caractères.
+
 ## Statut de validation
 
 Le statut de validation est numérique :

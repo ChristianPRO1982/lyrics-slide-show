@@ -5952,3 +5952,27 @@ msgstr "English"
 
 #~ msgid "⌨️👈 in upper or lower case"
 #~ msgstr "⌨️👈 in upper or lower case"
+
+msgid "Dupliquer"
+msgstr "Duplicate"
+
+msgid "Dupliquer le chant"
+msgstr "Duplicate the song"
+
+msgid "Confirmez la duplication de ce chant en choisissant le nombre de copies à créer."
+msgstr "Confirm that you want to duplicate this song by choosing the number of copies to create."
+
+msgid "Nombre de copies"
+msgstr "Number of copies"
+
+msgid "Choisissez un nombre de copies entre 1 et 10."
+msgstr "Choose between 1 and 10 copies."
+
+msgid "Impossible de dupliquer le chant pour le moment."
+msgstr "The song could not be duplicated right now."
+
+#, python-format
+msgid "%(count)d copie du chant a été créée."
+msgid_plural "%(count)d copies du chant ont été créées."
+msgstr[0] "%(count)d copy of the song was created."
+msgstr[1] "%(count)d copies of the song were created."
