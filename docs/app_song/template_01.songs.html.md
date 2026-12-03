@@ -39,7 +39,7 @@ Elle est `noindex, follow` côté SEO et conserve une canonical self vers `/song
   - ordre des marqueurs à droite : `2️⃣` puis `⭐` quand les deux sont présents
   - description résumée avec extension locale `[...]`
   - tags `genres / groupes / artistes` avec liens d’ajout rapide à la recherche sauvegardée
-  - actions `Afficher`, `Modifier`, `Supprimer`, `📱`, `🖨️`
+  - actions `Afficher`, `Modifier`, `Dupliquer`, `Supprimer`, `📱`, `🖨️`
 - le lien `Modifier` et l’action `Supprimer` ne sont visibles que si l’utilisateur peut réellement éditer le chant
 - `Supprimer` passe par la popup partagée `LSSMessageBox`
 - l’action `🖨️` ouvre le menu d’impression existant
@@ -71,6 +71,10 @@ Elle est `noindex, follow` côté SEO et conserve une canonical self vers `/song
 - `non_validated_toggle_query`
 - `rule_violations_toggle_query`
 - `song_identity_pairs`
+
+## Duplication
+
+L’action `Dupliquer` apparaît pour les membres connectés sur la carte et dans le menu ⚙️, après `Modifier` quand cette action est disponible, et avant `Supprimer`. La confirmation utilise `LSSMessageBox`, avec une liste déroulante de 1 à 10 copies, présélectionnée à 1. Le retour conserve la recherche et affiche un message de résultat.
 
 ## Nouveau chant
 

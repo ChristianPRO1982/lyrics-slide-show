@@ -39,6 +39,10 @@
 {% trans "Annuler" as song_create_cancel_label %}
 {% trans "La création de chant est réservée aux membres authentifiés." as song_create_guest_message %}
 {% trans "Un chant existe déjà avec ce titre et ce sous-titre." as song_create_duplicate_message %}
+{% trans "Dupliquer le chant" as song_duplicate_title %}
+{% trans "Confirmez la duplication de ce chant en choisissant le nombre de copies à créer." as song_duplicate_message %}
+{% trans "Nombre de copies" as song_duplicate_count_label %}
+{% trans "Dupliquer" as song_duplicate_submit_label %}
 <script>
     window.LSS_SONG_I18N = {
         deleteTitle: "{{ song_delete_title|escapejs }}",
@@ -80,6 +84,10 @@
         createCancelLabel: "{{ song_create_cancel_label|escapejs }}",
         createGuestMessage: "{{ song_create_guest_message|escapejs }}",
         createDuplicateMessage: "{{ song_create_duplicate_message|escapejs }}",
+        duplicateTitle: "{{ song_duplicate_title|escapejs }}",
+        duplicateMessage: "{{ song_duplicate_message|escapejs }}",
+        duplicateCountLabel: "{{ song_duplicate_count_label|escapejs }}",
+        duplicateSubmitLabel: "{{ song_duplicate_submit_label|escapejs }}",
         messageReadStateUrlTemplate: "{% url 'song_message_read_state' 0 %}"
     };
 </script>

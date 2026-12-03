@@ -7,7 +7,7 @@ from django.contrib.messages import get_messages
 from django.template.loader import get_template
 from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
-from unittest.mock import MagicMock, patch
+from unittest.mock import DEFAULT, MagicMock, patch
 from django.db import IntegrityError, connection
 
 from app_main.models import DirectoryUserRecord, SiteParams
@@ -5101,6 +5101,107 @@ class SongCreateFromSongsPageTests(TestCase):
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.headers["Location"], reverse("songs"))
         self.assertFalse(Song.objects.filter(subtitle="Sous", title="").exists())
+
+    def _duplicate(self, count, query=""):
+        return self.client.post(
+            reverse("songs") + query,
+            {
+                "action": "duplicate_song",
+                "song_id": self.existing_song.pk,
+                "copy_count": count,
+            },
+        )
+
+    def test_member_can_duplicate_validated_song_with_content_and_metadata(self):
+        source = self.existing_song
+        source.description = "Livret"
+        source.status = SongStatus.VALIDATED_WITH_CONCERN
+        source.licensed = True
+        source.slide_display_mode = SongSlideDisplayMode.CHORUS_THEN_PARALLEL
+        source.save()
+        Verse.objects.create(song=source, num=2, text="Refrain", chorus=True)
+        Verse.objects.create(
+            song=source, num=4, num_verse=1, text="Pont", prefix="Pont",
+            chorus_like=True, followed=True, notcontinuenumbering=True,
+        )
+        SongLink.objects.create(song=source, link="https://example.test", type="audio")
+        SongGenre.objects.create(song=source, genre_id=101)
+        SongArtist.objects.create(song=source, artist_id=102)
+        SongBand.objects.create(song=source, band_id=103)
+        SongFavorite.objects.create(song=source, member_id=self.user_id)
+        SongMessage.objects.create(song=source, message="Correction", date=song_views.timezone.now())
+        self._login()
+
+        query = "?favorites_quick=1"
+        response = self._duplicate(1, query)
+        self.assertRedirects(response, reverse("songs") + query, fetch_redirect_response=False)
+        copy = Song.objects.get(title=f"{source.title} - COPIE 1", subtitle=source.subtitle)
+        self.assertEqual(copy.status, SongStatus.NOT_VALIDATED)
+        for field in ("description", "licensed", "slide_display_mode"):
+            self.assertEqual(getattr(copy, field), getattr(source, field))
+        verse_fields = (
+            "text", "num", "num_verse", "chorus", "chorus_like", "followed",
+            "notcontinuenumbering", "prefix",
+        )
+        self.assertEqual(list(copy.verses.values(*verse_fields)), list(source.verses.values(*verse_fields)))
+        self.assertEqual(list(copy.links.values_list("link", "type")), [("https://example.test", "audio")])
+        self.assertEqual(copy.genre_relations.get().genre_id, 101)
+        self.assertEqual(copy.artist_relations.get().artist_id, 102)
+        self.assertEqual(copy.band_relations.get().band_id, 103)
+        self.assertFalse(copy.messages.exists())
+        self.assertFalse(copy.favorites.exists())
+        self.assertEqual(Song.objects.get(pk=source.pk).status, SongStatus.VALIDATED_WITH_CONCERN)
+
+    def test_duplicate_batch_respects_title_limit_and_uses_available_pairs(self):
+        self._login()
+        source = self.existing_song
+        source.title = "A" * 255
+        source.save(update_fields=["title"])
+
+        def copy_title(number):
+            suffix = f" - COPIE {number}"
+            return source.title[:255 - len(suffix)] + suffix
+
+        Song.objects.create(title=copy_title(1), subtitle="Autre sous-titre")
+        occupied = Song.objects.create(title=copy_title(2), subtitle=source.subtitle)
+        self.assertEqual(self._duplicate(10).status_code, 302)
+        titles = Song.objects.filter(subtitle=source.subtitle).exclude(
+            pk__in=[source.pk, occupied.pk]
+        ).values_list("title", flat=True)
+        self.assertCountEqual(titles, [copy_title(1), *(copy_title(n) for n in range(3, 12))])
+
+    def test_duplication_requires_login_and_valid_count(self):
+        self.assertEqual(self._duplicate(1).status_code, 404)
+        self._login()
+        for count in ("", "0", "11", "1.5"):
+            with self.subTest(count=count):
+                response = self._duplicate(count)
+                self.assertEqual(response.status_code, 302)
+                self.assertTrue(list(get_messages(response.wsgi_request)))
+        self.assertFalse(Song.objects.filter(title__startswith="Deja la - COPIE").exists())
+
+    def test_duplicate_buttons_are_in_both_search_layouts_for_members(self):
+        song_id = self.existing_song.pk
+        url = reverse("songs") + "?text=Deja"
+        marker = f'data-song-duplicate="{song_id}"'
+        self.assertNotContains(self.client.get(url), marker)
+        self._login()
+        response = self.client.get(url)
+        self.assertContains(response, marker, count=2)
+        self.assertContains(response, "data-song-duplicate-form", count=1)
+        self.assertNotContains(self.client.get(reverse("song", args=[song_id])), marker)
+
+    def test_duplicate_batch_rolls_back_after_an_insert_failure(self):
+        self._login()
+        Verse.objects.create(song=self.existing_song, text="Couplet")
+        with patch.object(
+            Verse.objects, "bulk_create",
+            wraps=Verse.objects.bulk_create,
+            side_effect=[DEFAULT, IntegrityError("could not save verses")],
+        ):
+            response = self._duplicate(2)
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(Song.objects.filter(title__startswith="Deja la - COPIE").exists())
 
 
 class ReferenceCatalogViewsTests(TestCase):
