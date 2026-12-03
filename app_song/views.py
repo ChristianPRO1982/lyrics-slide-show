@@ -1194,10 +1194,21 @@ def _update_song_from_form(song: Song, request: HttpRequest) -> None:
 @transaction.atomic
 def _duplicate_song(source: Song, count: int) -> None:
     relations = (
-        (Verse, list(source.verses.values(
-            "num", "num_verse", "chorus", "chorus_like", "followed",
-            "notcontinuenumbering", "text", "prefix",
-        ))),
+        (
+            Verse,
+            list(
+                source.verses.values(
+                    "num",
+                    "num_verse",
+                    "chorus",
+                    "chorus_like",
+                    "followed",
+                    "notcontinuenumbering",
+                    "text",
+                    "prefix",
+                )
+            ),
+        ),
         (SongLink, list(source.links.values("link", "type"))),
         (SongGenre, list(source.genre_relations.values("genre_id"))),
         (SongArtist, list(source.artist_relations.values("artist_id"))),
@@ -1216,7 +1227,7 @@ def _duplicate_song(source: Song, count: int) -> None:
         while not created:
             copy_number += 1
             suffix = f" - COPIE {copy_number}"
-            title = source.title[:max_length - len(suffix)].rstrip() + suffix
+            title = source.title[: max_length - len(suffix)].rstrip() + suffix
             # The unique constraint also protects against concurrent requests.
             copy, created = Song.objects.get_or_create(
                 title=title, subtitle=source.subtitle, defaults=fields
@@ -1256,7 +1267,8 @@ def _handle_song_duplication(request: HttpRequest) -> HttpResponse:
                 "%(count)d copie du chant a été créée.",
                 "%(count)d copies du chant ont été créées.",
                 count,
-            ) % {"count": count},
+            )
+            % {"count": count},
         )
     return redirect(return_url)
 
