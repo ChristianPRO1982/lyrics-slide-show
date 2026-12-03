@@ -4548,9 +4548,10 @@ class SongGenresDisplayViewTests(TestCase):
         compact_start = rendered.index('class="song-list song-compact-list"')
         compact_end = rendered.index("</section>", compact_start)
         compact_markup = rendered[compact_start:compact_end]
-        validated_link = f'href="/songs/{validated_song.song_id}/"'
-        validated_index = compact_markup.index(validated_link)
-        validated_slice = compact_markup[validated_index : validated_index + 2200]
+        validated_card = f'data-song-card-id="{validated_song.song_id}"'
+        validated_start = compact_markup.index(validated_card)
+        validated_end = compact_markup.index("</article>", validated_start)
+        validated_slice = compact_markup[validated_start:validated_end]
 
         self.assertIn(">Afficher<", validated_slice)
         self.assertIn(">📱 Smartphone View<", validated_slice)
@@ -5121,36 +5122,79 @@ class SongCreateFromSongsPageTests(TestCase):
         source.save()
         Verse.objects.create(song=source, num=2, text="Refrain", chorus=True)
         Verse.objects.create(
-            song=source, num=4, num_verse=1, text="Pont", prefix="Pont",
-            chorus_like=True, followed=True, notcontinuenumbering=True,
+            song=source,
+            num=4,
+            num_verse=1,
+            text="Pont",
+            prefix="Pont",
+            chorus_like=True,
+            followed=True,
+            notcontinuenumbering=True,
         )
         SongLink.objects.create(song=source, link="https://example.test", type="audio")
-        SongGenre.objects.create(song=source, genre_id=101)
-        SongArtist.objects.create(song=source, artist_id=102)
-        SongBand.objects.create(song=source, band_id=103)
+        with connection.cursor() as cursor:
+            cursor.execute(
+                'INSERT INTO "common"."genres" ("group", "name") '
+                "VALUES (%s, %s) RETURNING genre_id",
+                ["Album", "Genre de test"],
+            )
+            genre_id = cursor.fetchone()[0]
+            cursor.execute(
+                'INSERT INTO "common"."artists" ("name") VALUES (%s) RETURNING artist_id',
+                ["Artiste de test"],
+            )
+            artist_id = cursor.fetchone()[0]
+            cursor.execute(
+                'INSERT INTO "common"."bands" ("name") VALUES (%s) RETURNING band_id',
+                ["Groupe de test"],
+            )
+            band_id = cursor.fetchone()[0]
+        SongGenre.objects.create(song=source, genre_id=genre_id)
+        SongArtist.objects.create(song=source, artist_id=artist_id)
+        SongBand.objects.create(song=source, band_id=band_id)
         SongFavorite.objects.create(song=source, member_id=self.user_id)
-        SongMessage.objects.create(song=source, message="Correction", date=song_views.timezone.now())
+        SongMessage.objects.create(
+            song=source, message="Correction", date=song_views.timezone.now()
+        )
         self._login()
 
         query = "?favorites_quick=1"
         response = self._duplicate(1, query)
-        self.assertRedirects(response, reverse("songs") + query, fetch_redirect_response=False)
-        copy = Song.objects.get(title=f"{source.title} - COPIE 1", subtitle=source.subtitle)
+        self.assertRedirects(
+            response, reverse("songs") + query, fetch_redirect_response=False
+        )
+        copy = Song.objects.get(
+            title=f"{source.title} - COPIE 1", subtitle=source.subtitle
+        )
         self.assertEqual(copy.status, SongStatus.NOT_VALIDATED)
         for field in ("description", "licensed", "slide_display_mode"):
             self.assertEqual(getattr(copy, field), getattr(source, field))
         verse_fields = (
-            "text", "num", "num_verse", "chorus", "chorus_like", "followed",
-            "notcontinuenumbering", "prefix",
+            "text",
+            "num",
+            "num_verse",
+            "chorus",
+            "chorus_like",
+            "followed",
+            "notcontinuenumbering",
+            "prefix",
         )
-        self.assertEqual(list(copy.verses.values(*verse_fields)), list(source.verses.values(*verse_fields)))
-        self.assertEqual(list(copy.links.values_list("link", "type")), [("https://example.test", "audio")])
-        self.assertEqual(copy.genre_relations.get().genre_id, 101)
-        self.assertEqual(copy.artist_relations.get().artist_id, 102)
-        self.assertEqual(copy.band_relations.get().band_id, 103)
+        self.assertEqual(
+            list(copy.verses.values(*verse_fields)),
+            list(source.verses.values(*verse_fields)),
+        )
+        self.assertEqual(
+            list(copy.links.values_list("link", "type")),
+            [("https://example.test", "audio")],
+        )
+        self.assertEqual(copy.genre_relations.get().genre_id, genre_id)
+        self.assertEqual(copy.artist_relations.get().artist_id, artist_id)
+        self.assertEqual(copy.band_relations.get().band_id, band_id)
         self.assertFalse(copy.messages.exists())
         self.assertFalse(copy.favorites.exists())
-        self.assertEqual(Song.objects.get(pk=source.pk).status, SongStatus.VALIDATED_WITH_CONCERN)
+        self.assertEqual(
+            Song.objects.get(pk=source.pk).status, SongStatus.VALIDATED_WITH_CONCERN
+        )
 
     def test_duplicate_batch_respects_title_limit_and_uses_available_pairs(self):
         self._login()
@@ -5160,15 +5204,19 @@ class SongCreateFromSongsPageTests(TestCase):
 
         def copy_title(number):
             suffix = f" - COPIE {number}"
-            return source.title[:255 - len(suffix)] + suffix
+            return source.title[: 255 - len(suffix)] + suffix
 
         Song.objects.create(title=copy_title(1), subtitle="Autre sous-titre")
         occupied = Song.objects.create(title=copy_title(2), subtitle=source.subtitle)
         self.assertEqual(self._duplicate(10).status_code, 302)
-        titles = Song.objects.filter(subtitle=source.subtitle).exclude(
-            pk__in=[source.pk, occupied.pk]
-        ).values_list("title", flat=True)
-        self.assertCountEqual(titles, [copy_title(1), *(copy_title(n) for n in range(3, 12))])
+        titles = (
+            Song.objects.filter(subtitle=source.subtitle)
+            .exclude(pk__in=[source.pk, occupied.pk])
+            .values_list("title", flat=True)
+        )
+        self.assertCountEqual(
+            titles, [copy_title(1), *(copy_title(n) for n in range(3, 12))]
+        )
 
     def test_duplication_requires_login_and_valid_count(self):
         self.assertEqual(self._duplicate(1).status_code, 404)
@@ -5178,7 +5226,9 @@ class SongCreateFromSongsPageTests(TestCase):
                 response = self._duplicate(count)
                 self.assertEqual(response.status_code, 302)
                 self.assertTrue(list(get_messages(response.wsgi_request)))
-        self.assertFalse(Song.objects.filter(title__startswith="Deja la - COPIE").exists())
+        self.assertFalse(
+            Song.objects.filter(title__startswith="Deja la - COPIE").exists()
+        )
 
     def test_duplicate_buttons_are_in_both_search_layouts_for_members(self):
         song_id = self.existing_song.pk
@@ -5195,13 +5245,16 @@ class SongCreateFromSongsPageTests(TestCase):
         self._login()
         Verse.objects.create(song=self.existing_song, text="Couplet")
         with patch.object(
-            Verse.objects, "bulk_create",
+            Verse.objects,
+            "bulk_create",
             wraps=Verse.objects.bulk_create,
             side_effect=[DEFAULT, IntegrityError("could not save verses")],
         ):
             response = self._duplicate(2)
         self.assertEqual(response.status_code, 302)
-        self.assertFalse(Song.objects.filter(title__startswith="Deja la - COPIE").exists())
+        self.assertFalse(
+            Song.objects.filter(title__startswith="Deja la - COPIE").exists()
+        )
 
 
 class ReferenceCatalogViewsTests(TestCase):
