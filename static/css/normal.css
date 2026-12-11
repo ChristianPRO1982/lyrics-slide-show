@@ -1372,8 +1372,11 @@ body.lss-messagebox-open {
 }
 
 .site-home-release-link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
     text-decoration: none;
 }
 
