@@ -27,6 +27,11 @@
     };
     const processedNonces = new Set();
     const processedNonceOrder = [];
+    const referenceHeight = 1080;
+    const referenceWidth = 1920;
+    const maxLyricsLines = 10;
+    const lyricsLineHeight = 1.2;
+    const usableHeightRatio = 0.96;
 
     const createDisplayLayer = (active = false) => {
         const layer = document.createElement("article");
@@ -162,8 +167,64 @@
         targetSlide.style.color = String(style.textColor || "#FFFFFF");
         targetSlide.style.fontFamily = `'${String(style.fontFamily || "Source Sans Pro")}', sans-serif`;
         targetSlide.style.fontWeight = String(style.fontWeight || "normal");
-        targetSlide.style.fontSize = `${readIntegerWithFallback(style.fontSize, 72)}px`;
     };
+
+    const projectionPadding = (padding) => `${padding * 100 / referenceWidth}vw`;
+
+    const createLyricsText = (text, style) => {
+        const lyrics = document.createElement("div");
+        lyrics.className = "lyrics-display-text";
+        lyrics.dataset.referenceFontSize = readIntegerWithFallback(style.fontSize, 72);
+        lyrics.style.lineHeight = lyricsLineHeight;
+        lyrics.textContent = text;
+        return lyrics;
+    };
+
+    const fitLyrics = (slide) => {
+        const height = slide.clientHeight;
+        const usableHeight = height * usableHeightRatio;
+        const maxFontSize = usableHeight / (maxLyricsLines * lyricsLineHeight);
+
+        for (const lyrics of slide.querySelectorAll(".lyrics-display-text")) {
+            const referenceFontSize = Number(lyrics.dataset.referenceFontSize);
+            const nominalSize = Math.min(referenceFontSize * height / referenceHeight, maxFontSize);
+            lyrics.style.fontSize = `${nominalSize}px`;
+            if (lyrics.getBoundingClientRect().height <= usableHeight) {
+                continue;
+            }
+
+            // Wrapping can change at each probe, so measure the resulting block.
+            let lower = 0;
+            let upper = nominalSize;
+            while (upper - lower > 0.1) {
+                const candidate = (lower + upper) / 2;
+                lyrics.style.fontSize = `${candidate}px`;
+                if (lyrics.getBoundingClientRect().height <= usableHeight) {
+                    lower = candidate;
+                } else {
+                    upper = candidate;
+                }
+            }
+            lyrics.style.fontSize = `${lower}px`;
+        }
+    };
+
+    let refitRequest = null;
+    const scheduleLyricsRefit = () => {
+        if (refitRequest !== null) {
+            return;
+        }
+        refitRequest = window.requestAnimationFrame(() => {
+            refitRequest = null;
+            for (const { slide } of layers) {
+                fitLyrics(slide);
+            }
+        });
+    };
+
+    window.addEventListener("resize", scheduleLyricsRefit);
+    document.fonts?.addEventListener("loadingdone", scheduleLyricsRefit);
+    document.fonts?.addEventListener("loadingerror", scheduleLyricsRefit);
 
     const renderIdle = (targetSlide) => {
         setDisplayBaseStyle(targetSlide);
@@ -189,10 +250,11 @@
 
         setDisplayBaseStyle(targetSlide);
         setBaseTextStyleFromStyle(targetSlide, style);
-        targetSlide.style.paddingLeft = `${readIntegerWithFallback(style.horizontalPadding, 80)}px`;
-        targetSlide.style.paddingRight = `${readIntegerWithFallback(style.horizontalPadding, 80)}px`;
+        const padding = projectionPadding(readIntegerWithFallback(style.horizontalPadding, 80));
+        targetSlide.style.paddingLeft = padding;
+        targetSlide.style.paddingRight = padding;
         setBackgroundFromStyle(targetSlide, style);
-        targetSlide.textContent = text;
+        targetSlide.replaceChildren(createLyricsText(text, style));
     };
 
     const buildDoubleColumn = (slide, side, leftStyle) => {
@@ -203,10 +265,9 @@
         column.style.color = String(leftStyle.textColor || "#FFFFFF");
         column.style.fontFamily = `'${String(style.fontFamily || "Source Sans Pro")}', sans-serif`;
         column.style.fontWeight = String(style.fontWeight || "normal");
-        column.style.fontSize = `${readIntegerWithFallback(style.fontSize, 72)}px`;
-        column.style.paddingLeft = `${side === "left" ? basePadding / 2 : basePadding / 4}px`;
-        column.style.paddingRight = `${side === "left" ? basePadding / 4 : basePadding / 2}px`;
-        column.textContent = String(slide?.text || "");
+        column.style.paddingLeft = projectionPadding(side === "left" ? basePadding / 2 : basePadding / 4);
+        column.style.paddingRight = projectionPadding(side === "left" ? basePadding / 4 : basePadding / 2);
+        column.appendChild(createLyricsText(String(slide?.text || ""), style));
         return column;
     };
 
@@ -325,6 +386,7 @@
         }
         if (mode === "slide") {
             renderSlide(targetSlide, frame);
+            fitLyrics(targetSlide);
             return;
         }
         renderIdle(targetSlide);

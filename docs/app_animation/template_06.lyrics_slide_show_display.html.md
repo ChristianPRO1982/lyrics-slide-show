@@ -63,15 +63,30 @@ La séparation entre les deux contenus repose uniquement sur leur positionnement
 
 ## Rendu Simple
 
-Une slide simple conserve le rendu historique :
+Une slide simple applique les règles suivantes :
 - un seul conteneur de texte centré horizontalement ;
 - centrage vertical sur toute la hauteur utile ;
 - aucun padding vertical spécifique ;
-- texte, fond, image, police, taille, poids et padding issus du style résolu de cette slide ;
-- aucune régression visuelle par rapport au fonctionnement simple préexistant.
+- texte, fond, image, police, taille de référence, poids et padding issus du style résolu de cette slide.
 
 La mise en forme textuelle reste limitée au style de bloc déjà résolu.
 Le renderer ne reconstruit pas de balisage inline ; il applique notamment `fontWeight` sur l'ensemble du bloc.
+
+## Taille Des Paroles
+
+La taille enregistrée correspond à une hauteur de projection de 1080 pixels CSS.
+La taille nominale suit la hauteur de la fenêtre. Un interligne de 1,2 et une taille
+plafonnée à 8 % de la hauteur réservent au plus 96 % de la fenêtre pour dix lignes.
+Les diapositives plus courtes gardent la même taille nominale pour un style donné.
+
+Les sauts de ligne saisis sont conservés et les lignes trop larges se replient.
+Si le bloc obtenu dépasse 96 % de la hauteur disponible, sa police est réduite
+jusqu'à ce que le bloc tienne. En mode double, la mesure et l'ajustement sont
+indépendants pour les deux colonnes. Le calcul repart de la taille nominale au
+redimensionnement et après le chargement des polices.
+
+La marge horizontale suit la largeur de la fenêtre, avec 1920 pixels CSS comme
+référence. L'ajustement concerne uniquement les paroles projetées.
 
 ## Rendu Double
 

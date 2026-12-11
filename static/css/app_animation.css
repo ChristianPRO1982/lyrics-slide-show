@@ -1877,6 +1877,11 @@ body.animation-background-picker-overlay-open {
     margin: 0;
 }
 
+.lyrics-display-text {
+    width: 100%;
+    min-width: 0;
+}
+
 .lyrics-display-waiting {
     color: #fff;
 }
