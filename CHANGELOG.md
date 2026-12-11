@@ -1,3 +1,22 @@
+# [3.9.0](https://github.com/ChristianPRO1982/lyrics-slide-show/compare/v3.8.0...v3.9.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* center GitHub release badge and improve layout in homepage template ([c253297](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/c253297b814c32cb10bc6e2086dff765ba425094))
+* center GitHub version badge in tools panel and hamburger menu across all screens ([ac2d82e](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/ac2d82e266996fed6b17358a1494d3e5fb3c0c9b))
+* enhance accessibility and functionality of song edit button and cards ([dfff48d](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/dfff48d85a4f2b93957b881fdd8cedb872bf7d33))
+* enhance site tools panel responsiveness with media queries ([f6db0f0](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/f6db0f007ff801a9f2e1b062279adee2a8a4d7db))
+* simplify moderator login logic in ModifySongViewTests ([1eca529](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/1eca529e8dc2be91a8f9fc59a834763a40741150))
+* update edit link color to match common action styles on songs page ([8280485](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/828048508b2dea6fd2d885db2cd881bffd90a1fc))
+* update GitHub release badge style to 'for-the-badge' in homepage and navigation ([0c1fd80](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/0c1fd8015873824be2e1860621f601e6d0a98834))
+* update site tools panel styles for improved layout and consistency ([276cc81](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/276cc8135efeceb0d226ddeb3d4f736629b66ec3))
+
+
+### Features
+
+* add license management for songs by moderators and admins ([537ab23](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/537ab23859d21c8e370a11dab8f1465fba11e9a0))
+
 # [3.8.0](https://github.com/ChristianPRO1982/lyrics-slide-show/compare/v3.7.3...v3.8.0) (2026-12-03)
 
 
