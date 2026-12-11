@@ -423,6 +423,8 @@ Le header et le footer restent visibles ; seul le body scrolle si nécessaire.
 - les tons `neutral`, `success`, `warning`, `danger` utilisent les variables popup du thème
 - les thèmes hérités (`scout`, etc.) surchargent ces tokens comme le reste du site
 
+La [convention générale des couleurs d’action](general_overview.md#action-colors) s’applique aussi aux boîtes de dialogue. Les tons actuels correspondent au neutre pour `neutral`, au vert pour `success`, à l’ambre pour `warning` et au rouge pour `danger`. Le bleu est réservé à l’action principale qui fait avancer le parcours. Pour le prendre en charge dans la popup, l’API devra proposer un ton dédié en plus des quatre tons actuels.
+
 ## Accessibility Rules
 
 - `role="dialog"`
