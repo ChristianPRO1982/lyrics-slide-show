@@ -531,7 +531,6 @@ body.animation-background-picker-overlay-open {
     justify-content: center;
 }
 
-.site-tools-panel .animation-tools-separator,
 .site-mobile-side .animation-tools-separator {
     min-height: 1px;
     padding: 0;
