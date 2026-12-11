@@ -496,6 +496,13 @@ Ce que l'UI `modify_animation` expose actuellement :
 - overrides chant : texte/fond/police/taille,
 - overrides couplet : visibilité + texte/fond/police/taille.
 
+L’interface affiche la taille de police et la marge horizontale comme des
+valeurs entières de référence, sans unité. Dans l’éditeur, la taille d’un chant
+se règle par un écart signé par rapport à la taille de l’animation. La taille
+d’un couplet se règle par rapport à celle du chant. L’écran projeté adapte les
+valeurs résolues à la taille de sa fenêtre selon le
+[contrat de rendu projeté](template_06.lyrics_slide_show_display.html.md#taille-des-paroles).
+
 Les overrides `background` sont désormais pilotables via une page dédiée de choix d'image, pour les trois portées :
 - animation,
 - chant,

@@ -74,8 +74,10 @@ Le renderer ne reconstruit pas de balisage inline ; il applique notamment `fontW
 
 ## Taille Des Paroles
 
-La taille enregistrée correspond à une hauteur de projection de 1080 pixels CSS.
-La taille nominale suit la hauteur de la fenêtre. Un interligne de 1,2 et une taille
+Le réglage de taille est un entier affiché sans unité dans l’éditeur. Pour
+calculer la taille nominale, le vidéoprojecteur interprète cet entier comme une
+taille en pixels CSS à 1080 pixels CSS de hauteur, puis l’adapte à la hauteur
+de la fenêtre. Un interligne de 1,2 et une taille
 plafonnée à 8 % de la hauteur réservent au plus 96 % de la fenêtre pour dix lignes.
 Les diapositives plus courtes gardent la même taille nominale pour un style donné.
 

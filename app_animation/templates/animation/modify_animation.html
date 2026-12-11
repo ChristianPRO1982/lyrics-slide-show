@@ -79,13 +79,13 @@
         <span class="animation-color-dot" data-animation-summary-text-dot></span>
         {% trans "Texte" %}:
         <strong data-animation-summary-font>{{ animation.font_family }}</strong>,
-        <span data-animation-summary-font-size>{{ animation.font_size }}</span>px
+        <span data-animation-summary-font-size>{{ animation.font_size }}</span>
     </p>
     <p>
         <span class="animation-color-dot" data-animation-summary-bg-dot></span>
         {% trans "Fond" %},
         {% trans "Marge horizontale" %}:
-        <span data-animation-summary-padding>{{ animation.horizontal_padding }}</span>px
+        <span data-animation-summary-padding>{{ animation.horizontal_padding }}</span>
     </p>
     <div class="animation-summary-actions">
         <button type="button" class="animation-tool-button site-action" data-animation-action="open-general">{% trans "Données générales" %}</button>
@@ -218,7 +218,7 @@
                                 <select id="song-font-size-delta-{{ card.animation_song_id }}" data-song-font-size-delta>
                                     {% for delta in font_size_delta_choices %}
                                         <option value="{{ delta }}"{% if delta == card.song_style.font_size_delta %} selected{% endif %}>
-                                            {% if delta > 0 %}+{% endif %}{{ delta }}px
+                                            {% if delta > 0 %}+{% endif %}{{ delta }}
                                         </option>
                                     {% endfor %}
                                 </select>
@@ -315,7 +315,7 @@
                                             >
                                                 {% for delta in font_size_delta_choices %}
                                                     <option value="{{ delta }}"{% if delta == verse.font_size_delta %} selected{% endif %}>
-                                                        {% if delta > 0 %}+{% endif %}{{ delta }}px
+                                                        {% if delta > 0 %}+{% endif %}{{ delta }}
                                                     </option>
                                                 {% endfor %}
                                             </select>
