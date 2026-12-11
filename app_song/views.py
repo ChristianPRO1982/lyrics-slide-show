@@ -1105,6 +1105,7 @@ def _build_modify_song_context(
         "is_favorite": _is_song_favorite(song.song_id, member_id),
         "can_edit": _can_edit_song(request.user, song),
         "can_devalidate": _can_devalidate_song(request.user, song),
+        "can_edit_license": _is_moderator(request.user),
         "can_manage_prefix_catalog": _is_moderator(request.user),
         "modify_prefixes_url": reverse("modify_prefixes"),
         "official_prefixes": official_prefixes,
@@ -1154,6 +1155,10 @@ def _update_song_from_form(song: Song, request: HttpRequest) -> None:
     )
     existing_by_id = {verse.verse_id: verse for verse in song.verses.all()}
     song_update_fields = ["title", "subtitle", "description", "slide_display_mode"]
+    licensed = request.POST.get("licensed")
+    if _is_moderator(request.user) and licensed in {"0", "1"}:
+        song.licensed = licensed == "1"
+        song_update_fields.append("licensed")
     next_status, should_recalculate_status, status_message = (
         _resolve_song_status_from_form(
             song,

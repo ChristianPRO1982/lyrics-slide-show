@@ -313,6 +313,7 @@ Règles actuelles :
 - accès au formulaire de demande de correction sur chant validé : utilisateurs authentifiés sans droit d’édition directe
 - toggle favori : authentifié
 - modification du statut : modérateur ; l’admin hérite de ce droit
+- modification de la licence depuis `modify_song` : modérateur ou admin, indépendamment du statut de validation
 - gestion du référentiel officiel des préfixes : modérateur ; l’admin hérite de ce droit
 - `Admin` hérite toujours des droits `Moderator`
 - en cas de concurrence, le backend refait toujours la vérification au `GET` utile et surtout au `POST`

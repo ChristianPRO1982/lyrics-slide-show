@@ -5,7 +5,13 @@ from types import SimpleNamespace
 from django.http import HttpResponse, QueryDict
 from django.contrib.messages import get_messages
 from django.template.loader import get_template
-from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from django.test import (
+    Client,
+    RequestFactory,
+    SimpleTestCase,
+    TestCase,
+    override_settings,
+)
 from django.urls import reverse
 from unittest.mock import DEFAULT, MagicMock, patch
 from django.db import IntegrityError, connection
@@ -2596,6 +2602,57 @@ class ModifySongViewTests(TestCase):
     def test_guest_cannot_access_modify_page(self):
         response = self.client.get(reverse("modify_song", args=[self.song.song_id]))
         self.assertEqual(response.status_code, 404)
+
+    def test_moderator_can_set_and_remove_song_license(self):
+        self._login(is_moderator=True)
+        edit_url = reverse("modify_song", args=[self.song.pk])
+        song_url = reverse("song", args=[self.song.pk])
+        guest = Client()
+        payload = {
+            key: value
+            for key, value in self._base_payload().items()
+            if not key.startswith("blocks[c]")
+        }
+
+        self.assertEqual(guest.get(song_url).status_code, 200)
+        self.assertEqual(
+            self.client.post(edit_url, payload | {"licensed": ["0", "1"]}).status_code,
+            302,
+        )
+        self.song.refresh_from_db()
+        self.assertTrue(self.song.licensed)
+        self.assertEqual(self.song.status, SongStatus.NOT_VALIDATED)
+        self.assertEqual(guest.get(song_url).status_code, 404)
+        self.assertContains(self.client.get(song_url), ">📄</span>")
+
+        self.assertEqual(self.client.post(edit_url, payload).status_code, 302)
+        self.song.refresh_from_db()
+        self.assertTrue(self.song.licensed)
+
+        response = self.client.post(
+            edit_url, payload | {"licensed": "0", "submit_intent": "save_and_exit"}
+        )
+        self.assertRedirects(response, song_url, fetch_redirect_response=False)
+        self.song.refresh_from_db()
+        self.assertFalse(self.song.licensed)
+        self.assertEqual(guest.get(song_url).status_code, 200)
+
+    def test_member_sees_read_only_license_and_cannot_change_it(self):
+        self._login()
+        self.song.licensed = True
+        self.song.save(update_fields=["licensed"])
+        edit_url = reverse("modify_song", args=[self.song.pk])
+        response = self.client.get(edit_url)
+        self.assertContains(
+            response,
+            '<input id="song-licensed-edit" name="licensed" form="modify-song-form" '
+            'type="checkbox" value="1" aria-describedby="song-licensed-help" checked disabled>',
+            html=True,
+        )
+        response = self.client.post(edit_url, self._base_payload() | {"licensed": "0"})
+        self.assertEqual(response.status_code, 302)
+        self.song.refresh_from_db()
+        self.assertTrue(self.song.licensed)
 
     def test_member_can_access_unvalidated_song(self):
         self._login()

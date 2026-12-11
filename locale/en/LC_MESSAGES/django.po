@@ -5976,3 +5976,6 @@ msgid "%(count)d copie du chant a été créée."
 msgid_plural "%(count)d copies du chant ont été créées."
 msgstr[0] "%(count)d copy of the song was created."
 msgstr[1] "%(count)d copies of the song were created."
+
+msgid "Ce chant est accessible uniquement aux utilisateurs connectés."
+msgstr "Only signed-in users can access this song."
