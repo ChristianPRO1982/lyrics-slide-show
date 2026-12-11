@@ -2547,6 +2547,7 @@ class ModifySongViewTests(TestCase):
         )
 
     def _login(self, *, is_moderator=False, is_admin=False):
+        is_moderator = is_moderator or is_admin
         session = self.client.session
         session["lss_user"] = {
             "external_id": self.user_id,
