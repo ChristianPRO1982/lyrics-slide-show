@@ -124,14 +124,7 @@
 {% endblock %}
 {% block page_summary_panel_classes %}{% if not page_summary_text %} site-main-aside--compact-hidden{% endif %}{% endblock %}
 {% block page_summary %}
-    {% if page_summary_text %}
-        <p>
-            {{ page_summary_text|linebreaksbr }}
-            {% if page_summary_truncated %}
-                <a href="#" data-song-summary-popup data-full-summary="{{ description_display|escape }}" aria-label="{% trans 'Afficher la description complète' %}">[...]</a>
-            {% endif %}
-        </p>
-    {% endif %}
+    {% include "song/includes/_song_description_summary.html" %}
 {% endblock %}
 {% block content %}
     <nav

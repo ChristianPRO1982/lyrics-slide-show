@@ -2549,6 +2549,9 @@ def song_metadata(request: HttpRequest, song_id: int) -> HttpResponse:
     artists_selected, artists_available = split_reference_options(
         reference_options.artists, selected_artist_ids
     )
+    page_summary_text, page_summary_truncated = _build_page_summary(
+        song_object.description
+    )
 
     return render(
         request,
@@ -2556,6 +2559,11 @@ def song_metadata(request: HttpRequest, song_id: int) -> HttpResponse:
         {
             "selected_group": selected_group,
             "song": song_object,
+            "page_summary_text": page_summary_text,
+            "page_summary_truncated": page_summary_truncated,
+            "description_display": _normalize_display_linebreaks(
+                song_object.description
+            ).strip(),
             "show_double_slide_marker": (
                 song_object.slide_display_mode != SongSlideDisplayMode.SINGLE
             ),

@@ -17,6 +17,10 @@
 {% block tools_title %}{% trans "Chant" %}{% endblock %}
 {% block page_tools %}
     {% include "song/includes/_song_actions.html" %}
+    {% if can_edit %}
+        <hr>
+        <p><button type="submit" form="metadata-form" class="song-tool-button site-action site-action--save">{% trans "Enregistrer les métadonnées" %}</button></p>
+    {% endif %}
 {% endblock %}
 {% block mobile_side_title %}{% trans "Chant" %}{% endblock %}
 {% block mobile_side_visual %}
@@ -47,18 +51,18 @@
         </p>
         <div data-song-mobile-actions hidden>
             {% include "song/includes/_song_actions.html" %}
+            {% if can_edit %}
+                <hr>
+                <p><button type="submit" form="metadata-form" class="song-tool-button site-action site-action--save">{% trans "Enregistrer les métadonnées" %}</button></p>
+            {% endif %}
         </div>
     </div>
 {% endblock %}
 {% block page_kicker %}{% trans "Chants" %}{% endblock %}
 {% block page_title %}{{ title_complete_with_tags }}{% if show_double_slide_marker %} 2️⃣{% endif %}{% if is_favorite %} ⭐{% endif %}{% endblock %}
+{% block page_summary_panel_classes %}{% if not page_summary_text %} site-main-aside--compact-hidden{% endif %}{% endblock %}
 {% block page_summary %}
-    <p>{% trans "Métadonnées" %}</p>
-    {% if can_edit %}
-        <p>
-            <button type="submit" form="metadata-form" class="song-tool-button site-action site-action--save">{% trans "Enregistrer" %}</button>
-        </p>
-    {% endif %}
+    {% include "song/includes/_song_description_summary.html" %}
 {% endblock %}
 {% block content %}
     <article class="site-theme-card song-detail-card">
@@ -126,24 +130,20 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                 <div>
                     <h4 class="song-tag-group">{% trans "Sélectionnés" %}</h4>
-                    <ul data-meta-transfer-source style="min-height: 5em; max-height: 15em; overflow-y: auto;">
+                    <ul data-meta-transfer-source>
                         {% for item in metadata_genres_selected %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">
                                 {% if can_edit %}<input type="hidden" name="genre_ids" value="{{ item.id }}" form="metadata-form">{% endif %}
                                 {{ item.label }}
                             </li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
                 <div>
                     <h4 class="song-tag-group">{% trans "Disponibles" %}</h4>
-                    <ul data-meta-transfer-target style="min-height: 5em; max-height: 15em; overflow-y: auto;">
+                    <ul data-meta-transfer-target>
                         {% for item in metadata_genres_available %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">{{ item.label }}</li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -161,24 +161,20 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                 <div>
                     <h4 class="song-tag-group">{% trans "Sélectionnés" %}</h4>
-                    <ul data-meta-transfer-source style="min-height: 5em; max-height: 15em; overflow-y: auto;">
+                    <ul data-meta-transfer-source>
                         {% for item in metadata_artists_selected %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">
                                 {% if can_edit %}<input type="hidden" name="artist_ids" value="{{ item.id }}" form="metadata-form">{% endif %}
                                 {{ item.label }}
                             </li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
                 <div>
                     <h4 class="song-tag-group">{% trans "Disponibles" %}</h4>
-                    <ul data-meta-transfer-target style="min-height: 5em; max-height: 15em; overflow-y: auto;">
+                    <ul data-meta-transfer-target>
                         {% for item in metadata_artists_available %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">{{ item.label }}</li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -196,24 +192,20 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
                 <div>
                     <h4 class="song-tag-group">{% trans "Sélectionnés" %}</h4>
-                    <ul data-meta-transfer-source style="min-height: 5em; max-height: 15em; overflow-y: auto;">
+                    <ul data-meta-transfer-source>
                         {% for item in metadata_bands_selected %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">
                                 {% if can_edit %}<input type="hidden" name="band_ids" value="{{ item.id }}" form="metadata-form">{% endif %}
                                 {{ item.label }}
                             </li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
                 <div>
                     <h4 class="song-tag-group">{% trans "Disponibles" %}</h4>
-                    <ul data-meta-transfer-target style="min-height: 5em; max-height: 15em; overflow-y: auto;">
+                    <ul data-meta-transfer-target>
                         {% for item in metadata_bands_available %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">{{ item.label }}</li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>

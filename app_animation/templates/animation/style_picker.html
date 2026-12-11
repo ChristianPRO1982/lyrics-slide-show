@@ -56,7 +56,7 @@
             <code>{{ picker_scope_style.text_color }}</code>
         </p>
         <p><strong>{% trans "Police" %}:</strong> {{ picker_scope_style.font_family }}</p>
-        <p><strong>{% trans "Taille" %}:</strong> {{ picker_scope_style.font_size }}px</p>
+        <p><strong>{% trans "Taille" %}:</strong> {{ picker_scope_style.font_size }}</p>
     </div>
 {% endblock %}
 {% block content %}
@@ -133,7 +133,7 @@
                 </button>
                 <div class="animation-style-picker-info">
                     <p><strong>{% trans "Police" %}:</strong> {{ item.font_family }}</p>
-                    <p><strong>{% trans "Taille" %}:</strong> {{ item.font_size }}px</p>
+                    <p><strong>{% trans "Taille" %}:</strong> {{ item.font_size }}</p>
                     <div class="animation-style-picker-occurrence-list">
                         {% for occurrence in item.preview_occurrences %}
                             <p>{{ occurrence.label }}</p>

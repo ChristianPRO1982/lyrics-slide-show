@@ -1,0 +1,9 @@
+{% load i18n %}
+{% if page_summary_text %}
+    <p>
+        {{ page_summary_text|linebreaksbr }}
+        {% if page_summary_truncated %}
+            <a href="#" data-song-summary-popup data-full-summary="{{ description_display|escape }}" aria-label="{% trans 'Afficher la description complète' %}">[...]</a>
+        {% endif %}
+    </p>
+{% endif %}

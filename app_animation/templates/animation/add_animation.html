@@ -42,13 +42,13 @@
         <span class="animation-color-dot" data-animation-create-summary-text-dot></span>
         {% trans "Texte" %}:
         <strong data-animation-create-summary-font>{{ form.font_family.value|default_if_none:"" }}</strong>,
-        <span data-animation-create-summary-font-size>{{ form.font_size.value|default_if_none:"" }}</span>px
+        <span data-animation-create-summary-font-size>{{ form.font_size.value|default_if_none:"" }}</span>
     </p>
     <p>
         <span class="animation-color-dot" data-animation-create-summary-bg-dot></span>
         {% trans "Fond" %},
         {% trans "Marge horizontale" %}:
-        <span data-animation-create-summary-padding>{{ form.horizontal_padding.value|default_if_none:"" }}</span>px
+        <span data-animation-create-summary-padding>{{ form.horizontal_padding.value|default_if_none:"" }}</span>
     </p>
 {% endblock %}
 {% block content %}
