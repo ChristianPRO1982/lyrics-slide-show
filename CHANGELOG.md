@@ -1,3 +1,18 @@
+# [3.10.0](https://github.com/ChristianPRO1982/lyrics-slide-show/compare/v3.9.0...v3.10.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* add metadata saving button and summary display in metadata editing page ([e68448c](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/e68448c101d953318418a504bcb172814c261aa5))
+* remove empty list item placeholders in metadata template ([d26b868](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/d26b868ffecb3126504ea88bc5b06b9fafd1236e))
+* remove inline styles for metadata transfer lists and centralize styling in CSS ([5cd5c80](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/5cd5c805241ce7869aea349525ec0233d1aeb610))
+* remove pixel unit from font size and padding display in animation templates ([5457ad5](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/5457ad55d88ab78464bdb30c1e4e48129c146f96))
+
+
+### Features
+
+* enhance lyrics display with responsive sizing and fitting logic ([db08244](https://github.com/ChristianPRO1982/lyrics-slide-show/commit/db0824421360827a65d925b36485507f444883d3))
+
 # [3.9.0](https://github.com/ChristianPRO1982/lyrics-slide-show/compare/v3.8.0...v3.9.0) (2026-12-11)
 
 
