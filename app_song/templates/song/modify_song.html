@@ -127,7 +127,7 @@
     {% endif %}
     {% if can_edit %}
         <p>
-            <button type="button" class="song-tool-button site-action" data-song-edit-meta-open>
+            <button type="button" class="song-tool-button site-action" data-song-edit-meta-open aria-expanded="false">
                 {% trans "Modifier le titre, sous-titre, la description et la validation" %}
             </button>
         </p>
@@ -629,18 +629,12 @@
                 return;
             }
 
-            const showCards = () => {
+            const setCardsExpanded = (expanded) => {
                 cards.forEach((card) => {
-                    card.hidden = false;
-                    card.style.display = "";
+                    card.hidden = !expanded;
+                    card.style.display = expanded ? "" : "none";
                 });
-            };
-
-            const hideCards = () => {
-                cards.forEach((card) => {
-                    card.hidden = true;
-                    card.style.display = "none";
-                });
+                openButton.setAttribute("aria-expanded", String(expanded));
             };
 
             const syncHiddenFields = () => {
@@ -655,9 +649,11 @@
                 }
             };
 
-            openButton.addEventListener("click", showCards);
-            closeButton.addEventListener("click", hideCards);
-            hideCards();
+            openButton.addEventListener("click", () => setCardsExpanded(cards[0].hidden));
+            closeButton.addEventListener("click", () => {
+                setCardsExpanded(false);
+                openButton.focus();
+            });
 
             [titleInput, subtitleInput, descriptionInput, slideDisplayModeInput].forEach((field) => {
                 if (!field) return;

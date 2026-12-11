@@ -24,9 +24,10 @@ Cette page sert :
 - si des blocs dépassent ces règles, l’encadré résumé ajoute un lien par bloc en alerte vers son ancre HTML
 - affiche les cartes `# Tags` et `Liens associés` en lecture
 - expose un bouton `Modifier le titre, sous-titre, la description et la validation`
-- ce bouton affiche deux cartes d’édition masquées par défaut :
+- ce bouton ouvre ou referme deux cartes d’édition masquées par défaut :
   - titre, sous-titre, validation
   - description, `slide_display_mode`
+- le bouton de fermeture referme les mêmes cartes. Les valeurs saisies sont conservées jusqu’à l’enregistrement.
 - si le chant est en `status=2`, la case `Chant validé` reste cochée, désactivée, et un champ caché conserve `status_validated=1`
 - porte le formulaire principal `#modify-song-form`
 - affiche la liste des blocs de paroles
