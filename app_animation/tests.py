@@ -1641,7 +1641,7 @@ class LyricsSlideShowTemplateContractsTests(SimpleTestCase):
         self.assertIn("{% trans 'Afficher les actions' %}", template)
         self.assertIn("{% trans 'Masquer les actions' %}", template)
         self.assertIn(
-            'class="animation-tool-button site-action site-action--primary"', template
+            'class="animation-tool-button site-action site-action--save"', template
         )
         self.assertIn('include "animation/includes/_animation_actions.html"', template)
         self.assertIn(

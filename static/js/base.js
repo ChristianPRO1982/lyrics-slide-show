@@ -154,12 +154,12 @@
                     {
                         id: "yes",
                         label: messageBoxI18n.yesLabel || "",
-                        tone: "success",
+                        tone: "neutral",
                     },
                     {
                         id: "no",
                         label: messageBoxI18n.noLabel || "",
-                        tone: "danger",
+                        tone: "neutral",
                     },
                 ],
             });

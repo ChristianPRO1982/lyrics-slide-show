@@ -18,7 +18,7 @@
         ...(window.LSS_MESSAGE_BOX_CONFIG || {}).i18n,
     };
 
-    const allowedButtonTones = new Set(["neutral", "success", "warning", "danger"]);
+    const allowedButtonTones = new Set(["neutral", "primary", "save", "success", "warning", "danger"]);
     const allowedFieldTypes = new Set(["text", "email", "password", "textarea", "color", "number", "select", "datetime-local", "shortcut-slots"]);
     const allowedSizes = new Set(["compact", "default", "wide"]);
     const themeConfig = window.LSS_THEME_CONFIG || null;
@@ -1754,7 +1754,7 @@
                 {
                     id: "yes",
                     label: i18n.yesLabel,
-                    tone: "success",
+                    tone: config.confirmTone ?? "success",
                 },
                 {
                     id: "no",
@@ -1775,7 +1775,7 @@
                 {
                     id: "confirm",
                     label: i18n.confirmLabel,
-                    tone: "success",
+                    tone: config.confirmTone ?? "success",
                     validate: true,
                 },
                 {

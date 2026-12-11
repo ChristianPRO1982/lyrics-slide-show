@@ -13,7 +13,7 @@
 
 {% block page_tools %}
     <div>
-        <a href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
+        <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
     </div>
     <div>
         <a href="{% url 'login' %}">{% trans "Retour à la connexion" %}</a>
@@ -24,7 +24,7 @@
 
 {% block mobile_side_content %}
     <div>
-        <a href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
+        <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
     </div>
 {% endblock %}
 

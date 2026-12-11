@@ -70,12 +70,12 @@
             <label for="background-image-search">{% trans "Nom" %}</label>
             <input id="background-image-search" type="search" name="q" value="{{ query }}" placeholder="{% trans 'Titre de l’image' %}" form="background-images-search-form">
             <div class="animation-background-search-actions">
-                <button type="submit" class="site-action site-action--primary" form="background-images-search-form">{% trans "Filtrer" %}</button>
+                <button type="submit" class="site-action" form="background-images-search-form">{% trans "Filtrer" %}</button>
                 <a class="animation-secondary-action site-action site-action--secondary" href="{% url 'background_images' %}">{% trans "Réinitialiser" %}</a>
             </div>
             <div class="animation-background-search-quick-actions">
-                <a class="animation-tool-link site-action {% if moderation_quick_active %}site-action--primary{% else %}site-action--secondary{% endif %}" href="{% url 'background_images' %}?moderation_quick=1">{% trans "Images à modérer" %}</a>
-                <a class="animation-tool-link site-action {% if inactive_quick_active %}site-action--primary{% else %}site-action--secondary{% endif %}" href="{% url 'background_images' %}?inactive_quick=1">{% trans "Images inactives" %}</a>
+                <a class="animation-tool-link site-action {% if moderation_quick_active %}site-action--selected{% else %}site-action--secondary{% endif %}" href="{% url 'background_images' %}?moderation_quick=1">{% trans "Images à modérer" %}</a>
+                <a class="animation-tool-link site-action {% if inactive_quick_active %}site-action--selected{% else %}site-action--secondary{% endif %}" href="{% url 'background_images' %}?inactive_quick=1">{% trans "Images inactives" %}</a>
             </div>
         </div>
     </article>
@@ -143,12 +143,12 @@
                     {% csrf_token %}
                     <input type="hidden" name="image_id" value="{{ item.image_id }}">
                     {% if item.status == "pending" %}
-                        <button type="submit" name="action" value="validate" class="site-action site-action--primary">{% trans "Valider" %}</button>
+                        <button type="submit" name="action" value="validate" class="site-action site-action--success">{% trans "Valider" %}</button>
                         <button
                             type="submit"
                             name="action"
                             value="invalidate"
-                            class="site-action site-action--danger"
+                            class="site-action site-action--warning"
                             data-background-critical-action
                         >
                             {% trans "Invalider" %}
@@ -158,7 +158,7 @@
                             type="submit"
                             name="action"
                             value="deactivate"
-                            class="site-action site-action--secondary"
+                            class="site-action site-action--warning"
                             data-background-critical-action
                         >
                             {% trans "Désactiver" %}
@@ -176,7 +176,7 @@
                         >
                             {% trans "Modifier" %}
                         </button>
-                        <button type="submit" name="action" value="activate" class="site-action site-action--primary">{% trans "Réactiver" %}</button>
+                        <button type="submit" name="action" value="activate" class="site-action site-action--success">{% trans "Réactiver" %}</button>
                         <button
                             type="submit" name="action" value="delete"
                             class="site-action site-action--danger"
@@ -307,7 +307,7 @@
                     messageMarkdown: config.message,
                     showCloseButton: false,
                     buttons: [
-                        { id: "confirm", label: config.label, tone: "danger" },
+                        { id: "confirm", label: config.label, tone: action === "delete" ? "danger" : "warning" },
                         { id: "cancel", label: criticalConfirmLabels.cancel, tone: "neutral" },
                     ],
                 });
@@ -389,7 +389,7 @@
                         {
                             id: "save",
                             label: String(i18n.saveLabel || ""),
-                            tone: "success",
+                            tone: "save",
                             async onClick(context) {
                                 const titleValue = String(state.titleInput?.value || "").trim();
                                 const targetValue = String(state.targetSelect?.value || "").trim();

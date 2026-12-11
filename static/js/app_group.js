@@ -114,6 +114,7 @@
             const result = await messageBox.prompt({
                 title: label("secretTitle"),
                 messageMarkdown: label("secretMessageTemplate").replace("{groupName}", groupName),
+                confirmTone: "success",
                 fields: [
                     {
                         id: "secret",
@@ -146,6 +147,7 @@
             const result = await messageBox.confirm({
                 title: label("confirmationTitle"),
                 messageMarkdown: message,
+                confirmTone: form.dataset.confirmTone,
             });
             if (result.buttonId === "yes") {
                 form.submit();
@@ -163,6 +165,7 @@
             const result = await messageBox.prompt({
                 title: form.getAttribute("data-confirm-title") || label("confirmationTitle"),
                 messageMarkdown: form.getAttribute("data-confirm-message") || "",
+                confirmTone: "danger",
                 fields: [
                     {
                         id: "confirmation_word",

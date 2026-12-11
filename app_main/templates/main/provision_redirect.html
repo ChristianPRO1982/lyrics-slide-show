@@ -37,7 +37,7 @@
 
 {% block page_tools %}
     <div>
-        <a href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
+        <a class="site-action site-action--primary" href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
     </div>
 {% endblock %}
 
@@ -69,7 +69,7 @@
 
 {% block mobile_side_content %}
     <div>
-        <a href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
+        <a class="site-action site-action--primary" href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
     </div>
 {% endblock %}
 
@@ -96,7 +96,7 @@
             </header>
             <p>{% trans "Si la redirection automatique ne démarre pas, utilisez le lien ci-dessous." %}</p>
             <p>
-                <a class="site-theme-select-button" href="{{ provision_url }}" rel="nofollow">
+                <a class="site-theme-select-button site-action site-action--primary" href="{{ provision_url }}" rel="nofollow">
                     {% trans "Continuer vers cARThographie" %}
                 </a>
             </p>

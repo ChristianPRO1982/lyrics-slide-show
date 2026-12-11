@@ -4951,7 +4951,7 @@ class SongModifyActionOnSongsPageTests(TestCase):
         )
         self.assertNotContains(
             response,
-            '<button type="button" class="site-action site-action--primary" disabled>Modifier</button>',
+            '<button type="button" class="site-action" disabled>Modifier</button>',
             html=False,
         )
 
@@ -4997,7 +4997,7 @@ class SongModifyActionOnSongsPageTests(TestCase):
         )
         self.assertNotContains(
             response,
-            '<button type="button" class="site-action site-action--primary" disabled>Modifier</button>',
+            '<button type="button" class="site-action" disabled>Modifier</button>',
             html=False,
         )
 

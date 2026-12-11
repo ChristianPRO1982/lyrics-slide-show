@@ -20,7 +20,7 @@
     {% if selected_group %}
         <p><strong>{{ selected_group.name }}</strong></p>
         {% if selected_group_can_manage %}
-            <p><a class="group-action-link site-action site-action--primary" href="{% url 'modify_group' selected_group.group_id %}">{% trans "Modifier" %}</a></p>
+            <p><a class="group-action-link site-action" href="{% url 'modify_group' selected_group.group_id %}">{% trans "Modifier" %}</a></p>
         {% endif %}
     {% else %}
         <p>{% trans "Pas de groupe sélectionné." %}</p>
@@ -89,7 +89,7 @@
                     </div>
                 {% endfor %}
                 {% for error in create_form.non_field_errors %}<p class="group-field-error">{{ error }}</p>{% endfor %}
-                <button type="submit" class="site-action site-action--primary">{% trans "Créer le groupe" %}</button>
+                <button type="submit" class="site-action">{% trans "Créer le groupe" %}</button>
             </form>
         </article>
     {% else %}
@@ -161,7 +161,7 @@
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="select_group">
                                 <input type="hidden" name="group_id" value="{{ item.group.group_id }}">
-                                <button type="submit" class="site-action site-action--primary">{% trans "Sélectionner" %}</button>
+                                <button type="submit" class="site-action site-action--success">{% trans "Sélectionner" %}</button>
                             </form>
                         {% elif item.needs_secret_prompt %}
                             <form method="post" class="group-inline-form" data-group-secret-form>
@@ -174,32 +174,32 @@
                         {% endif %}
 
                         {% if item.can_request_join %}
-                            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Envoyer la demande d’adhésion à ce groupe ?' %}">
+                            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="neutral" data-confirm-message="{% trans 'Envoyer la demande d’adhésion à ce groupe ?' %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="request_join">
                                 <input type="hidden" name="group_id" value="{{ item.group.group_id }}">
-                                <button type="submit" class="site-action site-action--primary">{% trans "Demander à rejoindre" %}</button>
+                                <button type="submit" class="site-action">{% trans "Demander à rejoindre" %}</button>
                             </form>
                         {% elif item.can_cancel_request %}
-                            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Annuler cette demande d’adhésion ?' %}">
+                            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="neutral" data-confirm-message="{% trans 'Annuler cette demande d’adhésion ?' %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="cancel_request">
                                 <input type="hidden" name="group_id" value="{{ item.group.group_id }}">
-                                <button type="submit" class="site-action site-action--primary">{% trans "Annuler la demande" %}</button>
+                                <button type="submit" class="site-action">{% trans "Annuler la demande" %}</button>
                             </form>
                         {% endif %}
 
                         {% if item.can_leave %}
-                            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Quitter ce groupe ?' %}">
+                            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="warning" data-confirm-message="{% trans 'Quitter ce groupe ?' %}">
                                 {% csrf_token %}
                                 <input type="hidden" name="action" value="leave_group">
                                 <input type="hidden" name="group_id" value="{{ item.group.group_id }}">
-                                <button type="submit" class="site-action site-action--primary">{% trans "Quitter le groupe" %}</button>
+                                <button type="submit" class="site-action site-action--warning">{% trans "Quitter le groupe" %}</button>
                             </form>
                         {% endif %}
 
                         {% if item.can_manage %}
-                            <a class="group-action-link site-action site-action--primary" href="{% url 'modify_group' item.group.group_id %}">{% trans "Modifier le groupe" %}</a>
+                            <a class="group-action-link site-action" href="{% url 'modify_group' item.group.group_id %}">{% trans "Modifier le groupe" %}</a>
                         {% endif %}
                     </div>
 

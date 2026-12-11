@@ -400,12 +400,12 @@ The same color roles apply to buttons and action links across all apps and theme
 | Color role | Purpose | Examples |
 | --- | --- | --- |
 | Neutral | Default or secondary action | View, edit, copy, search, go back, cancel, close |
-| Blue | Primary action that advances the current workflow | Add an animation, continue to the next step, start projection |
+| Blue | Start a workflow or advance to its next step | Open the animation creation form, continue to the next step, start projection |
+| Orange | Save changes or act with caution | Save, save and exit, revoke song validation, leave with unsaved changes, reset settings |
 | Green | Validation or positive confirmation | Validate a song, approve a membership request, confirm a selection |
-| Amber | Action that calls for caution | Revoke song validation, leave with unsaved changes, reset settings |
 | Red | Destructive or dangerous action | Delete a song, delete an animation, revoke access |
 
-Each theme can choose its own shades, backgrounds and borders for these roles, with readable contrast in both modes. Keep the action identifiable by its label or accessible name as well as by its color. Hover, keyboard focus, selection and disabled states preserve the meaning of the action's color.
+Each theme can choose its own shades, backgrounds and borders for these roles, with readable contrast in both modes. Save and caution actions use the same orange palette within each theme and mode. Keep each action identifiable by its label or accessible name as well as by its color. Hover, keyboard focus, selection and disabled states preserve the meaning of the action's color.
 
 In a deletion dialog, for example, **Delete** uses red and **Cancel** uses neutral. The visual convention applies to LSS dialogs, whose supported API tones are defined in the [popup message box contract](popup_messagebox.md#visual-rules).
 

@@ -6,7 +6,7 @@
     <p>
         <button
             type="button"
-            class="animation-tool-button site-action site-action--primary"
+            class="animation-tool-button site-action"
             data-animation-mobile-actions-toggle
             aria-expanded="false"
             data-open-label="{% trans 'Afficher les actions' %}"
@@ -26,14 +26,14 @@
                 <button
                     type="submit"
                     form="{{ picker_save_form_id }}"
-                    class="animation-tool-button site-action site-action--primary"
+                    class="animation-tool-button site-action site-action--save"
                 >
                     {% trans "Sauvegarder et revenir à l'animation" %}
                 </button>
             </p>
         {% endif %}
         {% if picker_back_url %}
-            <p><a class="animation-tool-link site-action site-action--secondary" href="{{ picker_back_url }}">{% trans "Revenir sans sauvegarder" %}</a></p>
+            <p><a class="animation-tool-link site-action site-action--warning" href="{{ picker_back_url }}">{% trans "Revenir sans sauvegarder" %}</a></p>
         {% endif %}
     </div>
 </div>

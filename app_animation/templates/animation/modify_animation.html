@@ -42,7 +42,7 @@
     <p>
         <button
             type="button"
-            class="animation-tool-button site-action site-action--primary"
+            class="animation-tool-button site-action"
             data-animation-mode-toggle
             data-mode-main-label="{% trans 'Modification' %}"
             data-mode-secondary-label="{% trans 'Playlist' %}"
@@ -88,8 +88,8 @@
         <span data-animation-summary-padding>{{ animation.horizontal_padding }}</span>px
     </p>
     <div class="animation-summary-actions">
-        <button type="button" class="animation-tool-button site-action site-action--primary" data-animation-action="open-general">{% trans "Données générales" %}</button>
-        <button type="button" class="animation-tool-button site-action site-action--primary" data-animation-action="open-visual">{% trans "Police et couleurs" %}</button>
+        <button type="button" class="animation-tool-button site-action" data-animation-action="open-general">{% trans "Données générales" %}</button>
+        <button type="button" class="animation-tool-button site-action" data-animation-action="open-visual">{% trans "Police et couleurs" %}</button>
         <div class="animation-dual-action-row">
             <button type="button" class="animation-tool-button site-action site-action--primary" data-animation-action="open-background-picker" data-background-target-level="animation">{% trans "Image" %}</button>
             <button type="button" class="animation-tool-button site-action site-action--primary" data-animation-action="open-style-picker" data-style-target-level="animation">{% trans "Style" %}</button>
@@ -241,10 +241,10 @@
                                         aria-label="{% trans 'Couleur fond' %}"
                                         title="{% trans 'Couleur fond' %}"
                                     ></span>
-                                    <button type="button" class="animation-tool-button site-action site-action--primary" data-song-color-popup-trigger data-color-target-level="song">
+                                    <button type="button" class="animation-tool-button site-action" data-song-color-popup-trigger data-color-target-level="song">
                                         {% trans "Couleurs du chant" %}
                                     </button>
-                                    <button type="button" class="animation-secondary-action site-action site-action--secondary" data-song-color-parent-trigger data-color-target-level="song">
+                                    <button type="button" class="animation-secondary-action site-action site-action--warning" data-song-color-parent-trigger data-color-target-level="song">
                                         {% trans "Reprendre les couleurs parentes" %}
                                     </button>
                                 </div>
@@ -262,7 +262,7 @@
                                         {% trans "Style" %}
                                     </button>
                                 </div>
-                                <button type="button" class="animation-secondary-action site-action site-action--secondary" data-song-style-parent-reset-trigger data-style-target-level="song">
+                                <button type="button" class="animation-secondary-action site-action site-action--warning" data-song-style-parent-reset-trigger data-style-target-level="song">
                                     {% trans "Réinitialiser le chant" %}
                                 </button>
                             </div>
@@ -337,7 +337,7 @@
                                                 ></span>
                                                 <button
                                                     type="button"
-                                                    class="animation-tool-button site-action site-action--primary"
+                                                    class="animation-tool-button site-action"
                                                     data-song-color-popup-trigger
                                                     data-color-target-level="verse"
                                                     data-verse-id="{{ verse.verse_id }}"
@@ -346,7 +346,7 @@
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    class="animation-secondary-action site-action site-action--secondary"
+                                                    class="animation-secondary-action site-action site-action--warning"
                                                     data-song-color-parent-trigger
                                                     data-color-target-level="verse"
                                                     data-verse-id="{{ verse.verse_id }}"
@@ -379,7 +379,7 @@
                                             </div>
                                             <button
                                                 type="button"
-                                                class="animation-secondary-action site-action site-action--secondary"
+                                                class="animation-secondary-action site-action site-action--warning"
                                                 data-song-style-parent-reset-trigger
                                                 data-style-target-level="verse"
                                                 data-verse-id="{{ verse.verse_id }}"

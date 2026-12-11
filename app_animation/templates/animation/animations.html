@@ -52,7 +52,7 @@
                 {% endif %}
                 <div class="animation-list-card-actions">
                     <div class="animation-list-card-actions-top">
-                        <a class="animation-tool-link site-action site-action--primary" href="{% url 'modify_animation' animation.animation_id %}">{% trans "Modifier cette animation" %}</a>
+                        <a class="animation-tool-link site-action" href="{% url 'modify_animation' animation.animation_id %}">{% trans "Modifier cette animation" %}</a>
                         <button
                             class="animation-tool-button site-action site-action--primary"
                             type="button"
@@ -63,9 +63,9 @@
                             aria-label="{% trans 'Copier cette animation' %}"
                             title="{% trans 'Copier cette animation' %}"
                         >🔁</button>
-                        <a class="animation-tool-link site-action site-action--primary" href="{% url 'lyrics_slide_show_public' animation.animation_id %}" aria-label="{% trans 'Vue smartphone de l animation' %}">📱</a>
+                        <a class="animation-tool-link site-action" href="{% url 'lyrics_slide_show_public' animation.animation_id %}" aria-label="{% trans 'Vue smartphone de l animation' %}">📱</a>
                     </div>
-                    <a class="animation-tool-link site-action site-action--primary animation-list-card-lyrics-link" href="{% url 'lyrics_slide_show' animation.animation_id %}">🖥️ LYRICS SLIDE SHOW 📽️</a>
+                    <a class="animation-tool-link site-action animation-list-card-lyrics-link site-action--primary" href="{% url 'lyrics_slide_show' animation.animation_id %}">🖥️ LYRICS SLIDE SHOW 📽️</a>
                 </div>
             </article>
         {% empty %}

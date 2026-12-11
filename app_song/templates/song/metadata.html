@@ -36,7 +36,7 @@
         <p>
             <button
                 type="button"
-                class="song-tool-button site-action site-action--primary"
+                class="song-tool-button site-action"
                 data-song-mobile-actions-toggle
                 aria-expanded="false"
                 data-open-label="{% trans 'Afficher les actions' %}"
@@ -56,7 +56,7 @@
     <p>{% trans "Métadonnées" %}</p>
     {% if can_edit %}
         <p>
-            <button type="submit" form="metadata-form" class="song-tool-button site-action site-action--primary">{% trans "Enregistrer" %}</button>
+            <button type="submit" form="metadata-form" class="song-tool-button site-action site-action--save">{% trans "Enregistrer" %}</button>
         </p>
     {% endif %}
 {% endblock %}

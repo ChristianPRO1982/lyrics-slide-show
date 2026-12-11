@@ -35,7 +35,7 @@
                 {% csrf_token %}
                 <input type="hidden" name="action" value="select_group">
                 <input type="hidden" name="group_id" value="{{ group.group_id }}">
-                <button type="submit" class="site-action site-action--primary">{% trans "Sélectionner ce groupe" %}</button>
+                <button type="submit" class="site-action site-action--success">{% trans "Sélectionner ce groupe" %}</button>
             </form>
         {% endif %}
     </article>
@@ -87,7 +87,7 @@
                 </div>
             {% endfor %}
             {% for error in settings_form.non_field_errors %}<p class="group-field-error">{{ error }}</p>{% endfor %}
-            <button type="submit" class="site-action site-action--primary">{% trans "Enregistrer les paramètres" %}</button>
+            <button type="submit" class="site-action site-action--save">{% trans "Enregistrer les paramètres" %}</button>
         </form>
     </article>
 
@@ -126,10 +126,10 @@
         {% endif %}
 
         <div class="group-card-actions group-settings-actions">
-            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Générer ou remplacer le secret de groupe ?' %}">
+            <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="{% if group.secret_ciphertext %}warning{% else %}success{% endif %}" data-confirm-message="{% trans 'Générer ou remplacer le secret de groupe ?' %}">
                 {% csrf_token %}
                 <input type="hidden" name="action" value="generate_secret">
-                <button type="submit" class="site-action site-action--primary">
+                <button type="submit" class="site-action {% if group.secret_ciphertext %}site-action--warning{% else %}site-action--success{% endif %}">
                     {% if group.secret_ciphertext %}
                         {% trans "Remplacer le secret" %}
                     {% else %}
@@ -138,7 +138,7 @@
                 </button>
             </form>
             {% if group.secret_ciphertext %}
-                <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Supprimer le secret de groupe ?' %}">
+                <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="danger" data-confirm-message="{% trans 'Supprimer le secret de groupe ?' %}">
                     {% csrf_token %}
                     <input type="hidden" name="action" value="remove_secret">
                     <button type="submit" class="site-action site-action--danger">{% trans "Supprimer le secret" %}</button>
@@ -203,28 +203,28 @@
                                 {% if member.is_last_admin %}
                                     <span class="group-disabled-action">{% trans "Dernier responsable" %}</span>
                                 {% else %}
-                                    <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Retirer le rôle de responsable à cette personne ?' %}">
+                                    <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="danger" data-confirm-message="{% trans 'Retirer le rôle de responsable à cette personne ?' %}">
                                         {% csrf_token %}
                                         <input type="hidden" name="action" value="demote_member">
                                         <input type="hidden" name="member_id" value="{{ member.member_id }}">
-                                        <button type="submit" class="site-action site-action--primary">{% trans "Retirer responsable" %}</button>
+                                        <button type="submit" class="site-action site-action--danger">{% trans "Retirer responsable" %}</button>
                                     </form>
                                 {% endif %}
                             {% else %}
-                                <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Attribuer le rôle de responsable à cette personne ?' %}">
+                                <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="success" data-confirm-message="{% trans 'Attribuer le rôle de responsable à cette personne ?' %}">
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="promote_member">
                                     <input type="hidden" name="member_id" value="{{ member.member_id }}">
-                                    <button type="submit" class="site-action site-action--primary">{% trans "Nommer responsable" %}</button>
+                                    <button type="submit" class="site-action site-action--success">{% trans "Nommer responsable" %}</button>
                                 </form>
                             {% endif %}
 
                             {% if not member.is_last_admin %}
-                                <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-message="{% trans 'Retirer ce membre du groupe ?' %}">
+                                <form method="post" class="group-inline-form" data-group-confirm-form data-confirm-tone="danger" data-confirm-message="{% trans 'Retirer ce membre du groupe ?' %}">
                                     {% csrf_token %}
                                     <input type="hidden" name="action" value="remove_member">
                                     <input type="hidden" name="member_id" value="{{ member.member_id }}">
-                                    <button type="submit" class="site-action site-action--primary">{% trans "Retirer du groupe" %}</button>
+                                    <button type="submit" class="site-action site-action--danger">{% trans "Retirer du groupe" %}</button>
                                 </form>
                             {% endif %}
                         </div>

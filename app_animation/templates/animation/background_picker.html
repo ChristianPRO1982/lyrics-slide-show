@@ -22,12 +22,12 @@
         <button
             type="submit"
             form="background-picker-save-form"
-            class="animation-tool-button site-action site-action--primary"
+            class="animation-tool-button site-action site-action--save"
         >
             {% trans "Sauvegarder et revenir à l'animation" %}
         </button>
     </p>
-    <p><a class="animation-tool-link site-action site-action--secondary" href="{{ picker_back_url }}">{% trans "Revenir sans sauvegarder" %}</a></p>
+    <p><a class="animation-tool-link site-action site-action--warning" href="{{ picker_back_url }}">{% trans "Revenir sans sauvegarder" %}</a></p>
 {% endblock %}
 {% block mobile_side_title %}{% trans "Animation" %}{% endblock %}
 {% block mobile_side_visual %}
@@ -120,7 +120,7 @@
 
     <div class="animation-background-picker-overlay" data-picker-overlay hidden>
         <div class="animation-background-picker-overlay-actions">
-            <button type="button" class="site-action site-action--primary" data-picker-overlay-select>{% trans "Sélectionner cette image" %}</button>
+            <button type="button" class="site-action site-action--success" data-picker-overlay-select>{% trans "Sélectionner cette image" %}</button>
             <button type="button" class="site-action site-action--secondary" data-picker-overlay-close>{% trans "Fermer l’aperçu" %}</button>
         </div>
         <div class="animation-background-picker-overlay-viewport">

@@ -18,50 +18,50 @@
 {% block page_tools %}
     {% if can_use_favorites %}
         <p>
-            <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}{% if favorites_toggle_query %}?{{ favorites_toggle_query }}{% endif %}">
+            <a class="song-tool-link site-action" href="{% url 'songs' %}{% if favorites_toggle_query %}?{{ favorites_toggle_query }}{% endif %}">
                 {% trans "💫 Afficher mes favoris" %}
             </a>
         </p>
         {% if can_use_moderation_quick %}
             <p>
-                <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}?{{ moderation_toggle_query }}">
+                <a class="song-tool-link site-action" href="{% url 'songs' %}?{{ moderation_toggle_query }}">
                     {% trans "⚖️ Afficher les chants à modérer" %}
                 </a>
             </p>
         {% endif %}
         {% if can_use_non_validated_quick %}
             <p>
-                <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}?{{ non_validated_toggle_query }}">
+                <a class="song-tool-link site-action" href="{% url 'songs' %}?{{ non_validated_toggle_query }}">
                     {% trans "⚖️ Afficher les chants non validés" %}
                 </a>
             </p>
         {% endif %}
         {% if can_use_rule_violations_quick %}
             <p>
-                <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}?{{ rule_violations_toggle_query }}">
+                <a class="song-tool-link site-action" href="{% url 'songs' %}?{{ rule_violations_toggle_query }}">
                     {% trans "⚖️ Hors règles" %}
                 </a>
             </p>
         {% endif %}
         {% if favorites_quick_active %}
             <p><em>{% trans "Mode favoris temporaire actif." %}</em></p>
-            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
         {% endif %}
         {% if moderation_quick_active %}
             <p><em>{% trans "Mode modération temporaire actif." %}</em></p>
-            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
         {% endif %}
         {% if non_validated_quick_active %}
             <p><em>{% trans "Mode chants non validés temporaire actif." %}</em></p>
-            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
         {% endif %}
         {% if rule_violations_quick_active %}
             <p><em>{% trans "Mode hors règles temporaire actif." %}</em></p>
-            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
         {% endif %}
     {% endif %}
     <p>
-        <a class="song-tool-link site-action site-action--primary" href="{% url 'song_catalogue' %}">
+        <a class="song-tool-link site-action" href="{% url 'song_catalogue' %}">
             {% trans "Consulter le catalogue complet des chants" %}
         </a>
     </p>
@@ -130,7 +130,7 @@
         </button>
         <button
             type="button"
-            class="site-floating-action song-create-anchor"
+            class="site-floating-action song-create-anchor site-action--primary"
             title="{% trans 'Nouveau chant' %}"
             aria-label="{% trans 'Nouveau chant' %}"
             data-song-create-trigger
@@ -177,50 +177,50 @@
                 {% if can_use_favorites %}
                     <div class="song-mobile-quick-links">
                         <p>
-                            <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}{% if favorites_toggle_query %}?{{ favorites_toggle_query }}{% endif %}">
+                            <a class="song-tool-link site-action" href="{% url 'songs' %}{% if favorites_toggle_query %}?{{ favorites_toggle_query }}{% endif %}">
                                 {% trans "💫 Afficher mes favoris" %}
                             </a>
                         </p>
                         {% if can_use_moderation_quick %}
                             <p>
-                                <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}?{{ moderation_toggle_query }}">
+                                <a class="song-tool-link site-action" href="{% url 'songs' %}?{{ moderation_toggle_query }}">
                                     {% trans "⚖️ Afficher les chants à modérer" %}
                                 </a>
                             </p>
                         {% endif %}
                         {% if can_use_non_validated_quick %}
                             <p>
-                                <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}?{{ non_validated_toggle_query }}">
+                                <a class="song-tool-link site-action" href="{% url 'songs' %}?{{ non_validated_toggle_query }}">
                                     {% trans "⚖️ Afficher les chants non validés" %}
                                 </a>
                             </p>
                         {% endif %}
                         {% if can_use_rule_violations_quick %}
                             <p>
-                                <a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}?{{ rule_violations_toggle_query }}">
+                                <a class="song-tool-link site-action" href="{% url 'songs' %}?{{ rule_violations_toggle_query }}">
                                     {% trans "⚖️ Hors règles" %}
                                 </a>
                             </p>
                         {% endif %}
                         {% if favorites_quick_active %}
                             <p><em>{% trans "Mode favoris temporaire actif." %}</em></p>
-                            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+                            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
                         {% endif %}
                         {% if moderation_quick_active %}
                             <p><em>{% trans "Mode modération temporaire actif." %}</em></p>
-                            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+                            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
                         {% endif %}
                         {% if non_validated_quick_active %}
                             <p><em>{% trans "Mode chants non validés temporaire actif." %}</em></p>
-                            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+                            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
                         {% endif %}
                         {% if rule_violations_quick_active %}
                             <p><em>{% trans "Mode hors règles temporaire actif." %}</em></p>
-                            <p><a class="song-tool-link site-action site-action--primary" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
+                            <p><a class="song-tool-link site-action" href="{% url 'songs' %}">{% trans "Revenir à ma recherche enregistrée" %}</a></p>
                         {% endif %}
                     </div>
                 {% endif %}
-                <button type="submit" class="site-action site-action--primary">{% trans "Rechercher" %}</button>
+                <button type="submit" class="site-action">{% trans "Rechercher" %}</button>
                 <a class="song-secondary-action site-action site-action--secondary" href="{% url 'songs' %}?reset_search=1">{% trans "Réinitialiser" %}</a>
             </div>
 
@@ -392,9 +392,9 @@
 
                     <div class="song-card-actions">
                         <div class="song-card-actions-left">
-                            <a class="song-action-link site-action site-action--primary" href="{{ item.display_url }}">{% trans "Afficher" %}</a>
+                            <a class="song-action-link site-action" href="{{ item.display_url }}">{% trans "Afficher" %}</a>
                             {% if item.can_edit %}
-                                <a class="song-action-link site-action site-action--primary" href="{{ item.modify_url }}">{% trans "Modifier" %}</a>
+                                <a class="song-action-link site-action site-action--warning" href="{{ item.modify_url }}">{% trans "Modifier" %}</a>
                             {% endif %}
                             {% if can_create_song %}
                                 <button type="button" class="song-action-link site-action site-action--primary" data-song-duplicate="{{ item.song.song_id }}">{% trans "Dupliquer" %}</button>
@@ -462,17 +462,17 @@
                                     <a class="site-floating-action song-compact-options-link" href="{{ item.print_full_url }}">📱 {% trans "Smartphone View" %}</a>
                                     <a class="site-floating-action song-compact-options-link" href="{{ item.display_url }}">{% trans "Afficher" %}</a>
                                     {% if item.can_edit %}
-                                        <a class="site-floating-action song-compact-options-link" href="{{ item.modify_url }}">{% trans "Modifier" %}</a>
+                                        <a class="site-floating-action song-compact-options-link site-action--warning" href="{{ item.modify_url }}">{% trans "Modifier" %}</a>
                                     {% endif %}
                                     {% if can_create_song %}
-                                        <button type="button" class="site-floating-action song-compact-options-link song-compact-options-button" data-song-duplicate="{{ item.song.song_id }}">{% trans "Dupliquer" %}</button>
+                                        <button type="button" class="site-floating-action song-compact-options-link song-compact-options-button site-action--primary" data-song-duplicate="{{ item.song.song_id }}">{% trans "Dupliquer" %}</button>
                                     {% endif %}
                                     {% if item.can_edit %}
                                         <form method="post" class="song-delete-form song-compact-options-form" data-song-delete-form data-song-title="{{ item.title_complete_with_tags }}">
                                             {% csrf_token %}
                                             <input type="hidden" name="action" value="delete_song">
                                             <input type="hidden" name="song_id" value="{{ item.song.song_id }}">
-                                            <button type="submit" class="site-floating-action song-compact-options-link song-compact-options-button">{% trans "Supprimer" %}</button>
+                                            <button type="submit" class="site-floating-action song-compact-options-link song-compact-options-button site-action site-action--danger">{% trans "Supprimer" %}</button>
                                         </form>
                                     {% endif %}
                                     <button
