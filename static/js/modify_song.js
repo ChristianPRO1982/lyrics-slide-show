@@ -382,8 +382,8 @@ import { init as initReorder } from "./reorder-list.module.js";
             messageMarkdown: label("leaveMessage"),
             showCloseButton: false,
             buttons: [
-                { id: "abandon", label: label("abandonLabel"), tone: "danger" },
-                { id: "save", label: label("saveAndLeaveLabel"), tone: "success" },
+                { id: "abandon", label: label("abandonLabel"), tone: "warning" },
+                { id: "save", label: label("saveAndLeaveLabel"), tone: "save" },
                 { id: "stay", label: label("stayLabel"), tone: "neutral" },
             ],
         });

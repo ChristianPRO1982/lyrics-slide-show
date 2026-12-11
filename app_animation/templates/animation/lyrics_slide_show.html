@@ -237,8 +237,8 @@
                                                     {% endif %}
                                                 </p>
                                                 <p>
-                                                    <a class="animation-tool-link site-action site-action--primary" href="{% url 'modify_animation' animation.animation_id %}">{% trans "Modifier cette animation" %}</a>
-                                                    <a class="animation-tool-link site-action site-action--primary" href="{% url 'lyrics_slide_show_public' animation.animation_id %}" aria-label="{% trans 'Vue smartphone de l animation' %}">📱</a>
+                                                    <a class="animation-tool-link site-action" href="{% url 'modify_animation' animation.animation_id %}">{% trans "Modifier cette animation" %}</a>
+                                                    <a class="animation-tool-link site-action" href="{% url 'lyrics_slide_show_public' animation.animation_id %}" aria-label="{% trans 'Vue smartphone de l animation' %}">📱</a>
                                                 </p>
                                             </div>
                                             <p><strong>{% trans "Session écran" %}</strong>: <code data-lyrics-display-session>{{ display_session_id }}</code></p>
@@ -252,18 +252,18 @@
 
                                     <article class="site-theme-card lyrics-master-toolbar">
                                         <div class="lyrics-master-actions-row lyrics-master-actions-row-primary">
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="black"><span class="lyrics-master-action-emoji">⚫</span><span>{% trans "BLACK MODE" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="prev-slide"><span class="lyrics-master-action-emoji">🔙</span><span>{% trans "Diapo précédente" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="chorus"><span class="lyrics-master-action-emoji">🎼</span><span>{% trans "Refrain" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="next-slide"><span class="lyrics-master-action-emoji">🔜</span><span>{% trans "Diapo suivante" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="prev-song"><span class="lyrics-master-action-emoji">⏮️</span><span data-lyrics-prev-song-title></span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="next-song"><span class="lyrics-master-action-emoji">⏭️</span><span data-lyrics-next-song-title></span></button>
+                                            <button type="button" class="animation-tool-button site-action site-action--warning" data-lyrics-action="black"><span class="lyrics-master-action-emoji">⚫</span><span>{% trans "BLACK MODE" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="prev-slide"><span class="lyrics-master-action-emoji">🔙</span><span>{% trans "Diapo précédente" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="chorus"><span class="lyrics-master-action-emoji">🎼</span><span>{% trans "Refrain" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="next-slide"><span class="lyrics-master-action-emoji">🔜</span><span>{% trans "Diapo suivante" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="prev-song"><span class="lyrics-master-action-emoji">⏮️</span><span data-lyrics-prev-song-title></span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="next-song"><span class="lyrics-master-action-emoji">⏭️</span><span data-lyrics-next-song-title></span></button>
                                         </div>
                                         <div class="lyrics-master-actions-row lyrics-master-actions-row-secondary">
                                             <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="open-display"><span class="lyrics-master-action-emoji">🖥️📽️</span><span>{% trans "Ouvrir un second écran" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-remote-management-toggle aria-expanded="false"><span class="lyrics-master-action-emoji">📡</span><span>{% trans "Télécommande distante" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="show-shortcuts"><span class="lyrics-master-action-emoji">⌨️👢</span><span>{% trans "Raccourcis clavier (personnalisable)" %}</span></button>
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="toggle-chorus"><span class="lyrics-master-action-emoji" data-lyrics-chorus-toggle-emoji>🎼🔼</span><span data-lyrics-chorus-toggle-text>{% trans "Refrain" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-remote-management-toggle aria-expanded="false"><span class="lyrics-master-action-emoji">📡</span><span>{% trans "Télécommande distante" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="show-shortcuts"><span class="lyrics-master-action-emoji">⌨️👢</span><span>{% trans "Raccourcis clavier (personnalisable)" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="toggle-chorus"><span class="lyrics-master-action-emoji" data-lyrics-chorus-toggle-emoji>🎼🔼</span><span data-lyrics-chorus-toggle-text>{% trans "Refrain" %}</span></button>
                                             <label class="lyrics-master-transition-control">
                                                 <span class="lyrics-master-transition-label">{% trans "Transition" %}</span>
                                                 <select
@@ -278,7 +278,7 @@
                                                 À réactiver avec l'action data-lyrics-action="toggle-scroll"
                                                 et le raccourci PAUSED toggle_scroll.
                                             {% endcomment %}
-                                            <button type="button" class="animation-tool-button site-action site-action--primary" data-lyrics-action="toggle-qr"><img class="lyrics-master-qr-button-image" data-lyrics-qr-button-image alt="{% trans 'QR-code' %}" hidden><span class="lyrics-master-action-emoji" data-lyrics-qr-fallback-emoji>📱</span><span data-lyrics-qr-fallback-text>{% trans "QR-code" %}</span></button>
+                                            <button type="button" class="animation-tool-button site-action" data-lyrics-action="toggle-qr"><img class="lyrics-master-qr-button-image" data-lyrics-qr-button-image alt="{% trans 'QR-code' %}" hidden><span class="lyrics-master-action-emoji" data-lyrics-qr-fallback-emoji>📱</span><span data-lyrics-qr-fallback-text>{% trans "QR-code" %}</span></button>
                                         </div>
                                         <section class="lyrics-master-remote-management" data-remote-management-panel hidden>
                                             <header>
@@ -290,8 +290,8 @@
                                             <p data-remote-management-count hidden></p>
                                             <div class="lyrics-master-remote-management-actions">
                                                 <button type="button" class="animation-tool-button site-action site-action--primary" data-remote-management-activate>{% trans "Activer" %}</button>
-                                                <button type="button" class="animation-tool-button site-action site-action--primary" data-remote-management-copy hidden>{% trans "Copier le lien" %}</button>
-                                                <button type="button" class="animation-tool-button site-action site-action--danger" data-remote-management-deactivate hidden>{% trans "Désactiver" %}</button>
+                                                <button type="button" class="animation-tool-button site-action" data-remote-management-copy hidden>{% trans "Copier le lien" %}</button>
+                                                <button type="button" class="animation-tool-button site-action site-action--warning" data-remote-management-deactivate hidden>{% trans "Désactiver" %}</button>
                                             </div>
                                         </section>
                                     </article>

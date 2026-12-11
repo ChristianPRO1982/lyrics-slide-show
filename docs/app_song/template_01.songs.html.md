@@ -41,6 +41,7 @@ Elle est `noindex, follow` côté SEO et conserve une canonical self vers `/song
   - tags `genres / groupes / artistes` avec liens d’ajout rapide à la recherche sauvegardée
   - actions `Afficher`, `Modifier`, `Dupliquer`, `Supprimer`, `📱`, `🖨️`
 - le lien `Modifier` et l’action `Supprimer` ne sont visibles que si l’utilisateur peut réellement éditer le chant
+- sur cette page, le lien `Modifier` utilise l’orange commun à `Dévalider` et `Enregistrer`, sur la carte et dans le menu d’actions mobile `⚙️`
 - `Supprimer` passe par la popup partagée `LSSMessageBox`
 - l’action `🖨️` ouvre le menu d’impression existant
 - affiche l’état vide backend et l’état vide du filtre local JS

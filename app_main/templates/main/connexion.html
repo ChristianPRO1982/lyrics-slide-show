@@ -37,28 +37,26 @@
 
 {% block section_nav %}
     {% if page_mode == "account" %}
-        <div class="site-home-media">
-            <picture data-theme-icon="account" data-theme-alt="{{ request.user.username }}">
-                <source
-                    data-theme-size="512"
-                    data-theme-mode="dark"
-                    srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
-                    media="(prefers-color-scheme: dark)"
-                >
-                <source
-                    data-theme-size="512"
-                    data-theme-mode="light"
-                    srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
-                    media="(prefers-color-scheme: light)"
-                >
-                <img
-                    src="{% static 'icons/ui/normal/512/light/account.png' %}"
-                    alt="{{ request.user.username }}"
-                    data-theme-size="512"
-                    data-theme-mode="light"
-                >
-            </picture>
-        </div>
+        <picture class="site-section-image" data-theme-icon="account" data-theme-alt="{{ request.user.username }}">
+            <source
+                data-theme-size="512"
+                data-theme-mode="dark"
+                srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
+                media="(prefers-color-scheme: dark)"
+            >
+            <source
+                data-theme-size="512"
+                data-theme-mode="light"
+                srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
+                media="(prefers-color-scheme: light)"
+            >
+            <img
+                src="{% static 'icons/ui/normal/512/light/account.png' %}"
+                alt="{{ request.user.username }}"
+                data-theme-size="512"
+                data-theme-mode="light"
+            >
+        </picture>
     {% endif %}
 {% endblock %}
 
@@ -85,9 +83,9 @@
     {% else %}
         <div>
             {% if auth_mode == "mock" %}
-                <a href="{% url 'login' %}?start=1">{% trans "Ouvrir la simulation" %}</a>
+                <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Ouvrir la simulation" %}</a>
             {% else %}
-                <a href="{% url 'login' %}?start=1">{% trans "Continuer avec Keycloak" %}</a>
+                <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Continuer avec Keycloak" %}</a>
             {% endif %}
         </div>
     {% endif %}
@@ -127,9 +125,9 @@
             <a href="{% url 'logout' %}">{% trans "Déconnexion" %}</a>
         {% else %}
             {% if auth_mode == "mock" %}
-                <a href="{% url 'login' %}?start=1">{% trans "Continuer avec le mock SSO" %}</a>
+                <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Continuer avec le mock SSO" %}</a>
             {% else %}
-                <a href="{% url 'login' %}?start=1">{% trans "Continuer avec Keycloak" %}</a>
+                <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Continuer avec Keycloak" %}</a>
             {% endif %}
         {% endif %}
     </div>
@@ -311,7 +309,7 @@
                                 </div>
                             {% endfor %}
                             {% for error in moderator_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
-                            <button type="submit" class="site-action site-action--primary">{% trans "Enregistrer la modération" %}</button>
+                            <button type="submit" class="site-action site-action--save">{% trans "Enregistrer la modération" %}</button>
                         </form>
                         <form
                             method="post"
@@ -408,7 +406,7 @@
                                     </div>
                                 {% endfor %}
                                 {% for error in admin_message_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
-                                <button type="submit" class="site-action site-action--primary">{% trans "Enregistrer l'administration" %}</button>
+                                <button type="submit" class="site-action site-action--save">{% trans "Enregistrer l'administration" %}</button>
                             </form>
                             <form
                                 method="post"
@@ -458,7 +456,7 @@
                                 {% for error in field.errors %}<p>{{ error }}</p>{% endfor %}
                             </div>
                         {% endfor %}
-                        <button type="submit" class="site-action site-action--primary">{% trans "Rechercher" %}</button>
+                        <button type="submit" class="site-action">{% trans "Rechercher" %}</button>
                     </form>
 
                     {% if member_search %}
@@ -494,7 +492,7 @@
                                         <input type="hidden" name="member_id" value="{{ member.member_id }}">
                                         <input type="hidden" name="role_name" value="moderator">
                                         <input type="hidden" name="enabled" value="{{ member.is_moderator|yesno:',on' }}">
-                                        <button type="submit" class="site-action site-action--primary">
+                                        <button type="submit" class="site-action {% if member.is_moderator %}site-action--danger{% else %}site-action--success{% endif %}">
                                             {% if member.is_moderator %}
                                                 {% trans "Retirer modérateur" %}
                                             {% else %}
@@ -510,7 +508,7 @@
                                         <input type="hidden" name="member_id" value="{{ member.member_id }}">
                                         <input type="hidden" name="role_name" value="admin">
                                         <input type="hidden" name="enabled" value="{{ member.is_admin|yesno:',on' }}">
-                                        <button type="submit" class="site-action site-action--primary">
+                                        <button type="submit" class="site-action {% if member.is_admin %}site-action--danger{% else %}site-action--success{% endif %}">
                                             {% if member.is_admin %}
                                                 {% trans "Retirer administrateur" %}
                                             {% else %}

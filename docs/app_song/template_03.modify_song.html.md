@@ -12,7 +12,9 @@ Cette page sert :
 ## Responsabilité front
 
 - affiche le panneau d’actions partagé
-- ajoute les actions `Dévalider`, `Enregistrer`, `Enregistrer et quitter` selon les droits
+- ajoute les actions `Enregistrer` et `Enregistrer et quitter`
+- dans les panneaux outils et mobile, affiche aux modérateurs et admins `Valider` ou `Dévalider` selon le statut, et `Supprimer la licence` pour un chant sous licence
+- `Valider` et `Supprimer la licence` enregistrent aussi les modifications en cours dans le formulaire principal
 - ajoute les deux actions de copie texte brut
 - affiche `2️⃣` à la suite du titre principal quand `slide_display_mode != single`
 - pour modérateur/admin et s’il existe des messages visibles, affiche le lien `Voir toutes les demandes de modification`
@@ -24,9 +26,11 @@ Cette page sert :
 - si des blocs dépassent ces règles, l’encadré résumé ajoute un lien par bloc en alerte vers son ancre HTML
 - affiche les cartes `# Tags` et `Liens associés` en lecture
 - expose un bouton `Modifier le titre, sous-titre, la description et la validation`
-- ce bouton affiche deux cartes d’édition masquées par défaut :
-  - titre, sous-titre, validation
+- ce bouton ouvre ou referme deux cartes d’édition masquées par défaut :
+  - titre, sous-titre, validation et case `Chant sous licence` sous la validation
   - description, `slide_display_mode`
+- le bouton de fermeture referme les mêmes cartes. Les valeurs saisies sont conservées jusqu’à l’enregistrement.
+- les cases `Chant validé` et `Chant sous licence` sont réservées aux modérateurs et admins
 - si le chant est en `status=2`, la case `Chant validé` reste cochée, désactivée, et un champ caché conserve `status_validated=1`
 - porte le formulaire principal `#modify-song-form`
 - affiche la liste des blocs de paroles

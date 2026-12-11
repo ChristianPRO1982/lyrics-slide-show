@@ -11,38 +11,36 @@
 {% endblock %}
 
 {% block section_nav %}
-    <div class="site-home-media">
-        <picture data-theme-icon="account" data-theme-alt="{% trans 'Finalisation de la synchronisation' %}">
-            <source
-                data-theme-size="512"
-                data-theme-mode="dark"
-                srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
-                media="(prefers-color-scheme: dark)"
-            >
-            <source
-                data-theme-size="512"
-                data-theme-mode="light"
-                srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
-                media="(prefers-color-scheme: light)"
-            >
-            <img
-                src="{% static 'icons/ui/normal/512/light/account.png' %}"
-                alt="{% trans 'Finalisation de la synchronisation' %}"
-                data-theme-size="512"
-                data-theme-mode="light"
-            >
-        </picture>
-    </div>
+    <picture class="site-section-image" data-theme-icon="account" data-theme-alt="{% trans 'Finalisation de la synchronisation' %}">
+        <source
+            data-theme-size="512"
+            data-theme-mode="dark"
+            srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
+            media="(prefers-color-scheme: dark)"
+        >
+        <source
+            data-theme-size="512"
+            data-theme-mode="light"
+            srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
+            media="(prefers-color-scheme: light)"
+        >
+        <img
+            src="{% static 'icons/ui/normal/512/light/account.png' %}"
+            alt="{% trans 'Finalisation de la synchronisation' %}"
+            data-theme-size="512"
+            data-theme-mode="light"
+        >
+    </picture>
 {% endblock %}
 
 {% block tools_title %}{% trans "Actions" %}{% endblock %}
 
 {% block page_tools %}
     <div>
-        <a href="{% url 'provision_complete' %}">{% trans "Réessayer la synchronisation" %}</a>
+        <a class="site-action site-action--primary" href="{% url 'provision_complete' %}">{% trans "Réessayer la synchronisation" %}</a>
     </div>
     <div>
-        <a href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
+        <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
     </div>
 {% endblock %}
 
@@ -74,10 +72,10 @@
 
 {% block mobile_side_content %}
     <div>
-        <a href="{% url 'provision_complete' %}">{% trans "Réessayer la synchronisation" %}</a>
+        <a class="site-action site-action--primary" href="{% url 'provision_complete' %}">{% trans "Réessayer la synchronisation" %}</a>
     </div>
     <div>
-        <a href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
+        <a class="site-action site-action--primary" href="{% url 'login' %}?start=1">{% trans "Relancer la connexion Keycloak" %}</a>
     </div>
 {% endblock %}
 
@@ -104,7 +102,7 @@
             </header>
             <p>{% trans "Utilisez ce bouton si cARThographie vient de terminer la synchronisation." %}</p>
             <p>
-                <a class="site-theme-select-button" href="{% url 'provision_complete' %}">
+                <a class="site-theme-select-button site-action site-action--primary" href="{% url 'provision_complete' %}">
                     {% trans "Réessayer la synchronisation" %}
                 </a>
             </p>
@@ -118,7 +116,7 @@
                 </div>
             </header>
             <p>
-                <a class="site-theme-select-button" href="{% url 'login' %}?start=1">
+                <a class="site-theme-select-button site-action site-action--primary" href="{% url 'login' %}?start=1">
                     {% trans "Relancer la connexion Keycloak" %}
                 </a>
             </p>

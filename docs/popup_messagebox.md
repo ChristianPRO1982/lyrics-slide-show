@@ -187,7 +187,7 @@ Chaque bouton supporte :
   id: "confirm",
   label: "Confirmer",
   description: "Optional helper text",
-  tone: "neutral" | "success" | "warning" | "danger",
+  tone: "neutral" | "primary" | "save" | "success" | "warning" | "danger",
   disabled: false,
   validate: true,
   onClick(context) {}
@@ -420,8 +420,12 @@ Le header et le footer restent visibles ; seul le body scrolle si nécessaire.
 ## Visual Rules
 
 - l’icône close provient du thème actif
-- les tons `neutral`, `success`, `warning`, `danger` utilisent les variables popup du thème
+- les six tons utilisent les variables de couleur communes au site et à la popup
 - les thèmes hérités (`scout`, etc.) surchargent ces tokens comme le reste du site
+
+La [convention générale des couleurs d’action](general_overview.md#action-colors) s’applique aussi aux boîtes de dialogue. Le ton `primary` est bleu et réservé aux changements d’étape et aux lancements de parcours. Les tons `save` (sauvegarde) et `warning` (prudence) partagent la même palette orange, y compris pour **Enregistrer** et **Enregistrer et quitter**. Les autres tons sont `neutral` (neutre), `success` (vert) et `danger` (rouge).
+
+Les méthodes `confirm(config)` et `prompt(config)` acceptent aussi `confirmTone` pour modifier la couleur du bouton affirmatif fourni par défaut. Sans cette option, il conserve le ton `success`. Avec un tableau `buttons` personnalisé, chaque bouton utilise son propre `tone`.
 
 ## Accessibility Rules
 

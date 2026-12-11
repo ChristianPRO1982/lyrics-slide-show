@@ -6,13 +6,11 @@
 {% block section_title %}{% if selected_group %}{{ selected_group.name }}{% else %}{% trans "Administration" %}{% endif %}{% endblock %}
 {% block section_intro %}{% endblock %}
 {% block section_nav %}
-    <div class="site-home-media">
-        <picture data-theme-icon="lss" data-theme-alt="{% trans 'Paramètres du site' %}">
-            <source data-theme-size="512" data-theme-mode="dark" srcset="{% static 'icons/ui/normal/512/dark/lss.png' %}" media="(prefers-color-scheme: dark)">
-            <source data-theme-size="512" data-theme-mode="light" srcset="{% static 'icons/ui/normal/512/light/lss.png' %}" media="(prefers-color-scheme: light)">
-            <img src="{% static 'icons/ui/normal/512/light/lss.png' %}" alt="{% trans 'Paramètres du site' %}" data-theme-size="512" data-theme-mode="light">
-        </picture>
-    </div>
+    <picture class="site-section-image" data-theme-icon="lss" data-theme-alt="{% trans 'Paramètres du site' %}">
+        <source data-theme-size="512" data-theme-mode="dark" srcset="{% static 'icons/ui/normal/512/dark/lss.png' %}" media="(prefers-color-scheme: dark)">
+        <source data-theme-size="512" data-theme-mode="light" srcset="{% static 'icons/ui/normal/512/light/lss.png' %}" media="(prefers-color-scheme: light)">
+        <img src="{% static 'icons/ui/normal/512/light/lss.png' %}" alt="{% trans 'Paramètres du site' %}" data-theme-size="512" data-theme-mode="light">
+    </picture>
 {% endblock %}
 {% block tools_title %}{% trans "Administration" %}{% endblock %}
 {% block page_tools %}
@@ -48,7 +46,7 @@
                     <option value="fr"{% if selected_language == "fr" %} selected{% endif %}>{% trans "Français" %}</option>
                     <option value="en"{% if selected_language == "en" %} selected{% endif %}>{% trans "English" %}</option>
                 </select>
-                <button type="submit" class="site-action site-action--primary">{% trans "Charger" %}</button>
+                <button type="submit" class="site-action">{% trans "Charger" %}</button>
             </form>
         </article>
     </section>
@@ -65,7 +63,7 @@
             <div>{{ admin_form.signup_url.label_tag }} {{ admin_form.signup_url }}{% for error in admin_form.signup_url.errors %}<p>{{ error }}</p>{% endfor %}</div>
             <div>{{ admin_form.bloc1_text.label_tag }} {{ admin_form.bloc1_text }}{% for error in admin_form.bloc1_text.errors %}<p>{{ error }}</p>{% endfor %}</div>
             <div>{{ admin_form.bloc2_text.label_tag }} {{ admin_form.bloc2_text }}{% for error in admin_form.bloc2_text.errors %}<p>{{ error }}</p>{% endfor %}</div>
-            <button type="submit" class="site-action site-action--primary">{% trans "Enregistrer les paramètres" %}</button>
+            <button type="submit" class="site-action site-action--save">{% trans "Enregistrer les paramètres" %}</button>
         </article>
 
         <article class="site-theme-card">
@@ -136,7 +134,7 @@
             <div>{{ admin_form.home_card_6_title.label_tag }} {{ admin_form.home_card_6_title }}{% for error in admin_form.home_card_6_title.errors %}<p>{{ error }}</p>{% endfor %}</div>
             <div>{{ admin_form.home_card_6_text.label_tag }} {{ admin_form.home_card_6_text }}{% for error in admin_form.home_card_6_text.errors %}<p>{{ error }}</p>{% endfor %}</div>
             <div>{{ admin_form.home_card_6_image.label_tag }} {{ admin_form.home_card_6_image }}{% for error in admin_form.home_card_6_image.errors %}<p>{{ error }}</p>{% endfor %}</div>
-            <button type="submit" class="site-action site-action--primary">{% trans "Enregistrer les paramètres" %}</button>
+            <button type="submit" class="site-action site-action--save">{% trans "Enregistrer les paramètres" %}</button>
         </article>
     </form>
 {% endblock %}

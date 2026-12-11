@@ -11,35 +11,33 @@
 {% endblock %}
 
 {% block section_nav %}
-    <div class="site-home-media">
-        <picture data-theme-icon="account" data-theme-alt="{% trans 'Synchronisation du compte' %}">
-            <source
-                data-theme-size="512"
-                data-theme-mode="dark"
-                srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
-                media="(prefers-color-scheme: dark)"
-            >
-            <source
-                data-theme-size="512"
-                data-theme-mode="light"
-                srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
-                media="(prefers-color-scheme: light)"
-            >
-            <img
-                src="{% static 'icons/ui/normal/512/light/account.png' %}"
-                alt="{% trans 'Synchronisation du compte' %}"
-                data-theme-size="512"
-                data-theme-mode="light"
-            >
-        </picture>
-    </div>
+    <picture class="site-section-image" data-theme-icon="account" data-theme-alt="{% trans 'Synchronisation du compte' %}">
+        <source
+            data-theme-size="512"
+            data-theme-mode="dark"
+            srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
+            media="(prefers-color-scheme: dark)"
+        >
+        <source
+            data-theme-size="512"
+            data-theme-mode="light"
+            srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
+            media="(prefers-color-scheme: light)"
+        >
+        <img
+            src="{% static 'icons/ui/normal/512/light/account.png' %}"
+            alt="{% trans 'Synchronisation du compte' %}"
+            data-theme-size="512"
+            data-theme-mode="light"
+        >
+    </picture>
 {% endblock %}
 
 {% block tools_title %}{% trans "Action" %}{% endblock %}
 
 {% block page_tools %}
     <div>
-        <a href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
+        <a class="site-action site-action--primary" href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
     </div>
 {% endblock %}
 
@@ -71,7 +69,7 @@
 
 {% block mobile_side_content %}
     <div>
-        <a href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
+        <a class="site-action site-action--primary" href="{{ provision_url }}" rel="nofollow">{% trans "Continuer vers cARThographie" %}</a>
     </div>
 {% endblock %}
 
@@ -98,7 +96,7 @@
             </header>
             <p>{% trans "Si la redirection automatique ne démarre pas, utilisez le lien ci-dessous." %}</p>
             <p>
-                <a class="site-theme-select-button" href="{{ provision_url }}" rel="nofollow">
+                <a class="site-theme-select-button site-action site-action--primary" href="{{ provision_url }}" rel="nofollow">
                     {% trans "Continuer vers cARThographie" %}
                 </a>
             </p>

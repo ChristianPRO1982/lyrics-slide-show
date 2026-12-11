@@ -80,7 +80,7 @@
                 {
                     id: "create",
                     label: label("createLabel", "Créer la copie"),
-                    tone: "success",
+                    tone: "primary",
                     validate: true,
                 },
                 {

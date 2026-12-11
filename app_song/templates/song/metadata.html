@@ -8,13 +8,11 @@
     <style>@import url("{% static 'css/app_song.css' %}");</style>
 {% endblock %}
 {% block section_nav %}
-    <div class="site-home-media">
-        <picture data-theme-icon="songs" data-theme-alt="{% trans 'Chant' %}">
-            <source data-theme-size="512" data-theme-mode="dark" srcset="{% static 'icons/ui/normal/512/dark/songs.png' %}" media="(prefers-color-scheme: dark)">
-            <source data-theme-size="512" data-theme-mode="light" srcset="{% static 'icons/ui/normal/512/light/songs.png' %}" media="(prefers-color-scheme: light)">
-            <img src="{% static 'icons/ui/normal/512/light/songs.png' %}" alt="{% trans 'Chant' %}" data-theme-size="512" data-theme-mode="light">
-        </picture>
-    </div>
+    <picture class="site-section-image" data-theme-icon="songs" data-theme-alt="{% trans 'Chant' %}">
+        <source data-theme-size="512" data-theme-mode="dark" srcset="{% static 'icons/ui/normal/512/dark/songs.png' %}" media="(prefers-color-scheme: dark)">
+        <source data-theme-size="512" data-theme-mode="light" srcset="{% static 'icons/ui/normal/512/light/songs.png' %}" media="(prefers-color-scheme: light)">
+        <img src="{% static 'icons/ui/normal/512/light/songs.png' %}" alt="{% trans 'Chant' %}" data-theme-size="512" data-theme-mode="light">
+    </picture>
 {% endblock %}
 {% block tools_title %}{% trans "Chant" %}{% endblock %}
 {% block page_tools %}
@@ -38,7 +36,7 @@
         <p>
             <button
                 type="button"
-                class="song-tool-button site-action site-action--primary"
+                class="song-tool-button site-action"
                 data-song-mobile-actions-toggle
                 aria-expanded="false"
                 data-open-label="{% trans 'Afficher les actions' %}"
@@ -58,7 +56,7 @@
     <p>{% trans "Métadonnées" %}</p>
     {% if can_edit %}
         <p>
-            <button type="submit" form="metadata-form" class="song-tool-button site-action site-action--primary">{% trans "Enregistrer" %}</button>
+            <button type="submit" form="metadata-form" class="song-tool-button site-action site-action--save">{% trans "Enregistrer" %}</button>
         </p>
     {% endif %}
 {% endblock %}

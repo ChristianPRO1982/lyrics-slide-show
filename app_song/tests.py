@@ -5,7 +5,13 @@ from types import SimpleNamespace
 from django.http import HttpResponse, QueryDict
 from django.contrib.messages import get_messages
 from django.template.loader import get_template
-from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
+from django.test import (
+    Client,
+    RequestFactory,
+    SimpleTestCase,
+    TestCase,
+    override_settings,
+)
 from django.urls import reverse
 from unittest.mock import DEFAULT, MagicMock, patch
 from django.db import IntegrityError, connection
@@ -2541,6 +2547,7 @@ class ModifySongViewTests(TestCase):
         )
 
     def _login(self, *, is_moderator=False, is_admin=False):
+        is_moderator = is_moderator or is_admin
         session = self.client.session
         session["lss_user"] = {
             "external_id": self.user_id,
@@ -2596,6 +2603,101 @@ class ModifySongViewTests(TestCase):
     def test_guest_cannot_access_modify_page(self):
         response = self.client.get(reverse("modify_song", args=[self.song.song_id]))
         self.assertEqual(response.status_code, 404)
+
+    def test_moderator_can_set_and_remove_song_license(self):
+        self._login(is_moderator=True)
+        edit_url = reverse("modify_song", args=[self.song.pk])
+        song_url = reverse("song", args=[self.song.pk])
+        guest = Client()
+        payload = {
+            key: value
+            for key, value in self._base_payload().items()
+            if not key.startswith("blocks[c]")
+        }
+
+        self.assertEqual(guest.get(song_url).status_code, 200)
+        self.assertEqual(
+            self.client.post(edit_url, payload | {"licensed": ["0", "1"]}).status_code,
+            302,
+        )
+        self.song.refresh_from_db()
+        self.assertTrue(self.song.licensed)
+        self.assertEqual(self.song.status, SongStatus.NOT_VALIDATED)
+        self.assertEqual(guest.get(song_url).status_code, 404)
+        self.assertContains(self.client.get(song_url), ">📄</span>")
+
+        self.assertEqual(self.client.post(edit_url, payload).status_code, 302)
+        self.song.refresh_from_db()
+        self.assertTrue(self.song.licensed)
+
+        response = self.client.post(
+            edit_url, payload | {"licensed": "0", "submit_intent": "save_and_exit"}
+        )
+        self.assertRedirects(response, song_url, fetch_redirect_response=False)
+        self.song.refresh_from_db()
+        self.assertFalse(self.song.licensed)
+        self.assertEqual(guest.get(song_url).status_code, 200)
+
+    def test_member_cannot_see_or_use_moderation_controls(self):
+        self._login()
+        self.song.licensed = True
+        self.song.save(update_fields=["licensed"])
+        edit_url = reverse("modify_song", args=[self.song.pk])
+        response = self.client.get(edit_url)
+        self.assertNotContains(response, 'id="song-licensed-edit"')
+        self.assertNotContains(response, 'id="song-status-validated-edit"')
+        for action in ("validate_song", "devalidate_song", "remove_song_license"):
+            self.assertNotContains(response, f'value="{action}"')
+            self.assertEqual(
+                self.client.post(edit_url, {"action": action}).status_code, 404
+            )
+        response = self.client.post(
+            edit_url, self._base_payload() | {"licensed": "0", "status_validated": "1"}
+        )
+        self.assertEqual(response.status_code, 302)
+        self.song.refresh_from_db()
+        self.assertTrue(self.song.licensed)
+        self.assertEqual(self.song.status, SongStatus.NOT_VALIDATED)
+
+    def test_moderation_shortcuts_save_edits_on_both_panels(self):
+        self._login(is_admin=True)
+        self.song.licensed = True
+        self.song.save(update_fields=["licensed"])
+        edit_url = reverse("modify_song", args=[self.song.pk])
+        song_url = reverse("song", args=[self.song.pk])
+        response = self.client.get(edit_url)
+        self.assertContains(response, 'value="validate_song"', count=2)
+        self.assertContains(response, 'value="remove_song_license"', count=2)
+        self.assertNotContains(response, 'value="devalidate_song"')
+
+        payload = self._base_payload()
+        response = self.client.post(edit_url, payload | {"action": "validate_song"})
+        self.assertRedirects(response, edit_url, fetch_redirect_response=False)
+        self.song.refresh_from_db()
+        self.verse_1.refresh_from_db()
+        self.assertEqual(self.song.status, SongStatus.VALIDATED)
+        self.assertIn("Couplet 1", self.verse_1.text)
+        response = self.client.get(edit_url)
+        self.assertContains(response, 'value="devalidate_song"', count=2)
+        self.assertNotContains(response, 'value="validate_song"')
+
+        response = self.client.post(
+            edit_url,
+            payload
+            | {
+                "action": "remove_song_license",
+                "description": "Description éditée",
+                "licensed": "1",
+                "status_validated": "1",
+            },
+        )
+        self.assertRedirects(response, edit_url, fetch_redirect_response=False)
+        self.song.refresh_from_db()
+        self.assertFalse(self.song.licensed)
+        self.assertEqual(self.song.status, SongStatus.VALIDATED)
+        self.assertEqual(self.song.description, "Description éditée")
+        self.assertNotContains(self.client.get(edit_url), 'value="remove_song_license"')
+        self.assertNotContains(Client().get(song_url), ">📄</span>")
 
     def test_member_can_access_unvalidated_song(self):
         self._login()
@@ -4951,7 +5053,7 @@ class SongModifyActionOnSongsPageTests(TestCase):
         )
         self.assertNotContains(
             response,
-            '<button type="button" class="site-action site-action--primary" disabled>Modifier</button>',
+            '<button type="button" class="site-action" disabled>Modifier</button>',
             html=False,
         )
 
@@ -4997,7 +5099,7 @@ class SongModifyActionOnSongsPageTests(TestCase):
         )
         self.assertNotContains(
             response,
-            '<button type="button" class="site-action site-action--primary" disabled>Modifier</button>',
+            '<button type="button" class="site-action" disabled>Modifier</button>',
             html=False,
         )
 

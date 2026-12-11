@@ -1641,7 +1641,7 @@ class LyricsSlideShowTemplateContractsTests(SimpleTestCase):
         self.assertIn("{% trans 'Afficher les actions' %}", template)
         self.assertIn("{% trans 'Masquer les actions' %}", template)
         self.assertIn(
-            'class="animation-tool-button site-action site-action--primary"', template
+            'class="animation-tool-button site-action site-action--save"', template
         )
         self.assertIn('include "animation/includes/_animation_actions.html"', template)
         self.assertIn(
@@ -1778,7 +1778,10 @@ class LyricsSlideShowTemplateContractsTests(SimpleTestCase):
     def test_remote_styles_define_alert_active_button_and_blackout_frame(self):
         stylesheet = Path("static/css/app_animation.css").read_text()
         self.assertIn(".site-tools-panel .animation-tool-link", stylesheet)
-        self.assertIn(".site-tools-panel .animation-tools-separator", stylesheet)
+        self.assertIn(
+            ".site-tools-panel > :is(hr, div.song-tools-separator, div.animation-tools-separator)",
+            Path("static/css/normal.css").read_text(),
+        )
         self.assertIn(".animation-background-summary-grid", stylesheet)
         self.assertIn(".animation-background-genres-scroll", stylesheet)
         self.assertIn(".animation-background-picker-grid", stylesheet)

@@ -1637,7 +1637,7 @@
                 {
                     id: "save",
                     label: label("shortcutsSaveLabel"),
-                    tone: "success",
+                    tone: "save",
                     validate: false,
                     onClick: async ({ values, keepOpen, setFieldError, setFieldValue }) => {
                         keepOpen();
@@ -1720,7 +1720,7 @@
                 {
                     id: "customize",
                     label: label("shortcutsCustomizeButtonLabel"),
-                    tone: "success",
+                    tone: "primary",
                     validate: false,
                 },
                 { id: "ok", label: label("okLabel"), tone: "neutral", validate: false },

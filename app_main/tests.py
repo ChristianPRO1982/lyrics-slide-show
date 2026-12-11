@@ -2075,7 +2075,7 @@ class SeoIntegrationTests(TestCase):
         self.assertEqual(content.count('href="/songs/catalogue/"'), 2)
         self.assertContains(
             response,
-            '<a class="song-tool-link site-action site-action--primary" href="/songs/catalogue/">',
+            '<a class="song-tool-link site-action" href="/songs/catalogue/">',
             html=False,
         )
         self.assertContains(

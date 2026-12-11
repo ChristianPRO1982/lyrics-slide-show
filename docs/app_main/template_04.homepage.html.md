@@ -31,10 +31,16 @@ Page d’accueil publique (`/`), accessible invité et membre.
 - `bloc1_text` est rendu dans le panneau outils quand présent,
 - `bloc2_text` est rendu dans le résumé principal quand présent,
 - un lien `Politique de confidentialité` est affiché dans les zones outils desktop et mobile,
-- un badge GitHub de dernière release est affiché dans les outils desktop.
 - pour un modérateur/admin connecté, si des chants sont à modérer, une première carte du contenu principal affiche la liste des 5 premiers chants à modérer ;
 - chaque ligne de cette carte est un lien interne vers la page de modification du chant ;
 - si la liste complète dépasse 5 chants, le lien `[...]` ouvre une popup exhaustive avec défilement natif.
+
+## Badge de version
+
+Le badge affiche la dernière version publiée sur GitHub avec le style plat `for-the-badge` du README. Il ouvre le journal des versions dans un nouvel onglet.
+
+- **Accueil sur ordinateur et tablette** — le badge est centré horizontalement dans le panneau outils.
+- **Menu hamburger sur toutes les pages** — le badge est centré horizontalement dans le pied du menu. Sur smartphone, c’est à cet emplacement qu’il est accessible depuis l’accueil.
 
 ## Contraintes Front
 

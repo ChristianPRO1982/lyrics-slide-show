@@ -51,7 +51,7 @@
     border-radius: 0 !important;
 }
 
-.site-section-panel > :not(.site-panel-header):not(style) > *,
+.site-section-panel > :not(.site-panel-header):not(style):not(:where(.site-section-image)) > *,
 .site-tools-panel > :not(.site-panel-header):not(style) > *,
 .site-mobile-side > :not(.site-panel-header):not(style) > *,
 .site-main-heading,
@@ -78,15 +78,11 @@
     border-radius: inherit !important;
 }
 
-.site-section-panel .site-home-media picture {
-    display: inline-block;
-    overflow: hidden;
+.site-section-panel :is(picture.site-section-image, .site-section-image picture) {
     border-radius: 28px 10px 26px 12px !important;
-    line-height: 0;
 }
 
-.site-section-panel .site-home-media img {
-    display: block;
+.site-section-panel .site-section-image img {
     border-radius: inherit !important;
 }
 

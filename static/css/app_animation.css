@@ -531,7 +531,6 @@ body.animation-background-picker-overlay-open {
     justify-content: center;
 }
 
-.site-tools-panel .animation-tools-separator,
 .site-mobile-side .animation-tools-separator {
     min-height: 1px;
     padding: 0;
@@ -1069,8 +1068,8 @@ body.animation-background-picker-overlay-open {
 }
 
 .animation-style-picker-overlay-occurrences .site-action.is-selected {
-    border-color: rgba(24, 94, 189, 0.75);
-    box-shadow: 0 0 0 0.14rem rgba(24, 94, 189, 0.16);
+    border-color: currentColor;
+    box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .animation-verse-tablelike {
@@ -1521,12 +1520,7 @@ body.animation-background-picker-overlay-open {
 .lyrics-master-actions-row .animation-tool-button.is-alert-active,
 .lyrics-master-actions-row .animation-tool-button.is-alert-active:hover,
 .lyrics-master-actions-row .animation-tool-button.is-alert-active:focus-visible {
-    border-color: #d21616;
-    background: #2b0606;
-    color: #ff6b6b;
-    box-shadow:
-        0 0 0 1px rgba(210, 22, 22, 0.38),
-        0 12px 24px rgba(66, 24, 11, 0.14);
+    box-shadow: var(--site-focus-ring), inset 0 0 0 1px currentColor;
 }
 
 .lyrics-master-remote-management {
@@ -2198,8 +2192,9 @@ body.animation-background-picker-overlay-open {
 }
 
 .lyrics-remote-quit-button {
-    border-color: #a61b1b;
-    color: #8b1515;
+    border-color: #986700;
+    background: #fff1de;
+    color: #744a00;
 }
 
 .lyrics-remote-optional {
@@ -2272,13 +2267,15 @@ body.animation-background-picker-overlay-open {
 
 .lyrics-remote-black-mode {
     grid-column: 1 / -1;
-    background: #1b1b1b !important;
-    color: #fff !important;
+    background: #fff1de;
+    border-color: #986700;
+    color: #744a00;
 }
 
 .lyrics-remote-black-mode.is-active {
-    background: #b91c1c !important;
-    border-color: #7f1d1d !important;
+    background: #744a00;
+    border-color: #543400;
+    color: #fff1de;
 }
 
 .lyrics-remote-primary-controls button:disabled,

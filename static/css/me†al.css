@@ -39,6 +39,7 @@
     --site-popup-danger-bg: #e8c9cc;
     --site-popup-danger-border: #ae5b63;
     --site-popup-danger-ink: #6e2f37;
+    --site-section-image-radius: 0;
     --site-action-bg: linear-gradient(180deg, rgba(255, 248, 249, 0.98), rgba(243, 231, 232, 0.92));
     --site-action-bg-hover: linear-gradient(180deg, rgba(248, 239, 240, 0.98), rgba(243, 231, 232, 0.92));
 }
@@ -51,18 +52,6 @@
 }
 
 .site-section-panel .site-panel-header picture img {
-    display: block;
-    border-radius: inherit;
-}
-
-.site-section-panel .site-home-media picture {
-    display: inline-block;
-    overflow: hidden;
-    border-radius: 0;
-    line-height: 0;
-}
-
-.site-section-panel .site-home-media img {
     display: block;
     border-radius: inherit;
 }
@@ -126,9 +115,9 @@ h6 {
 .site-main-aside,
 .site-floating-action,
 .site-theme-select-button {
-    border-color: rgba(221, 182, 184, 0.88);
+    border-color: var(--action-tone-border, rgba(221, 182, 184, 0.88));
     background:
-        linear-gradient(180deg, rgba(255, 244, 244, 0.94), rgba(239, 207, 208, 0.82));
+        var(--action-tone-bg, linear-gradient(180deg, rgba(255, 244, 244, 0.94), rgba(239, 207, 208, 0.82)));
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.76),
         0 0 0 1px rgba(255, 255, 255, 0.42),
@@ -285,9 +274,9 @@ h6 {
     .site-theme-select-button,
     .site-global-message,
     .site-theme-preview {
-        border-color: rgba(46, 57, 71, 0.96);
+        border-color: var(--action-tone-border, rgba(46, 57, 71, 0.96));
         background:
-            linear-gradient(180deg, rgba(27, 36, 48, 0.96), rgba(5, 8, 13, 0.94));
+            var(--action-tone-bg, linear-gradient(180deg, rgba(27, 36, 48, 0.96), rgba(5, 8, 13, 0.94)));
         box-shadow:
             inset 0 0 0 1px rgba(46, 57, 71, 0.96),
             inset 0 1px 0 rgba(142, 155, 171, 0.08),

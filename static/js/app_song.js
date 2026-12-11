@@ -494,7 +494,7 @@
                         options,
                     }],
                     buttons: [
-                        { id: "duplicate", label: label("duplicateSubmitLabel"), tone: "success" },
+                        { id: "duplicate", label: label("duplicateSubmitLabel"), tone: "primary" },
                         { id: "cancel", label: label("createCancelLabel"), tone: "neutral" },
                     ],
                 });
@@ -679,7 +679,7 @@
                         {
                             id: "copy",
                             label: label("plainCopyButtonLabel"),
-                            tone: "warning",
+                            tone: "neutral",
                             validate: true,
                             onClick: async ({ values, keepOpen, setFieldError }) => {
                                 try {
@@ -743,12 +743,12 @@
                     {
                         id: "copy-single",
                         label: label("copySingleLabel"),
-                        tone: "warning",
+                        tone: "neutral",
                     },
                     {
                         id: "copy-full",
                         label: label("copyFullLabel"),
-                        tone: "warning",
+                        tone: "neutral",
                     },
                     {
                         id: "show-single",
@@ -863,7 +863,7 @@
                     {
                         id: "create",
                         label: label("createSubmitLabel"),
-                        tone: "success",
+                        tone: "primary",
                         validate: true,
                         onClick: ({ values, keepOpen, setFieldError }) => {
                             const title = String(values.title || "").trim();
@@ -1636,7 +1636,7 @@
                 buttons: [
                     { id: "verse", label: label("addVerseButtonLabel"), tone: "neutral" },
                     { id: "chorus", label: label("addChorusButtonLabel"), tone: "neutral" },
-                    { id: "cancel", label: label("cancelLabel"), tone: "warning" },
+                    { id: "cancel", label: label("cancelLabel"), tone: "neutral" },
                 ],
             });
 

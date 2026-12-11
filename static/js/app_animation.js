@@ -301,7 +301,7 @@
         return {
             id: "reset",
             label: label("resetLabel"),
-            tone: "neutral",
+            tone: "warning",
             validate: false,
             onClick: ({ setFieldValue, keepOpen }) => {
                 fieldsToReset.forEach((fieldId) => {
@@ -324,7 +324,7 @@
             showCloseButton: true,
             buttons: [
                 { id: "ok", label: label("okLabel"), tone: "success", validate: true },
-                { id: "cancel", label: label("cancelLabel"), tone: "warning", validate: false },
+                { id: "cancel", label: label("cancelLabel"), tone: "neutral", validate: false },
                 makeResetButton(["title", "description", "scheduled_at", "default_transition"]),
             ],
             fields: [
@@ -385,7 +385,7 @@
             showCloseButton: true,
             buttons: [
                 { id: "ok", label: label("okLabel"), tone: "success", validate: true },
-                { id: "cancel", label: label("cancelLabel"), tone: "warning", validate: false },
+                { id: "cancel", label: label("cancelLabel"), tone: "neutral", validate: false },
                 makeResetButton(["text_color", "bg_color", "font_family", "font_size", "horizontal_padding"]),
             ],
             preview: {
@@ -479,7 +479,7 @@
             messageMarkdown: label("unsavedChangesMessage"),
             showCloseButton: false,
             buttons: [
-                { id: "yes", label: label("yesLabel"), tone: "danger" },
+                { id: "yes", label: label("yesLabel"), tone: "warning" },
                 { id: "no", label: label("noLabel"), tone: "neutral" },
             ],
             enterButtonId: "no",
@@ -506,7 +506,7 @@
             messageMarkdown: label(kind === "style" ? "stylePickerConfirmMessage" : "backgroundPickerConfirmMessage"),
             showCloseButton: true,
             buttons: [
-                { id: "save", label: label(kind === "style" ? "stylePickerConfirmSaveLabel" : "backgroundPickerConfirmSaveLabel"), tone: "success" },
+                { id: "save", label: label(kind === "style" ? "stylePickerConfirmSaveLabel" : "backgroundPickerConfirmSaveLabel"), tone: "save" },
                 { id: "cancel", label: label("cancelLabel"), tone: "neutral" },
             ],
             enterButtonId: "save",
@@ -740,7 +740,7 @@
             showCloseButton: true,
             buttons: [
                 { id: "add", label: label("addSongActionLabel"), tone: "success", validate: true },
-                { id: "cancel", label: label("cancelLabel"), tone: "warning", validate: false },
+                { id: "cancel", label: label("cancelLabel"), tone: "neutral", validate: false },
             ],
             fields: [
                 {
@@ -1067,7 +1067,7 @@
             messageMarkdown: label("parentResetMessage"),
             showCloseButton: false,
             buttons: [
-                { id: "yes", label: label("yesLabel"), tone: "danger" },
+                { id: "yes", label: label("yesLabel"), tone: "warning" },
                 { id: "no", label: label("noLabel"), tone: "neutral" },
             ],
             enterButtonId: "no",
@@ -1199,12 +1199,12 @@
             showCloseButton: true,
             buttons: [
                 { id: "ok", label: label("okLabel"), tone: "success", validate: true },
-                { id: "cancel", label: label("cancelLabel"), tone: "warning" },
+                { id: "cancel", label: label("cancelLabel"), tone: "neutral" },
                 { id: "inherit", label: label("inheritParentColorsLabel"), tone: "neutral", validate: false },
                 {
                     id: "reset",
                     label: label("resetLabel"),
-                    tone: "neutral",
+                    tone: "warning",
                     validate: false,
                     onClick: ({ setFieldValue, keepOpen }) => {
                         setFieldValue("text_color", initialTextColor);
@@ -1255,12 +1255,12 @@
             showCloseButton: true,
             buttons: [
                 { id: "ok", label: label("okLabel"), tone: "success", validate: true },
-                { id: "cancel", label: label("cancelLabel"), tone: "warning" },
+                { id: "cancel", label: label("cancelLabel"), tone: "neutral" },
                 { id: "inherit", label: label("inheritParentColorsLabel"), tone: "neutral", validate: false },
                 {
                     id: "reset",
                     label: label("resetLabel"),
-                    tone: "neutral",
+                    tone: "warning",
                     validate: false,
                     onClick: ({ setFieldValue, keepOpen }) => {
                         setFieldValue("text_color", initialTextColor);

@@ -1,0 +1,11 @@
+{% load i18n %}
+{% if can_moderate_song %}
+    {% if not song.is_validated %}
+        <p><button type="submit" form="modify-song-form" class="song-tool-button site-action site-action--success" name="action" value="validate_song">{% trans "Valider" %}</button></p>
+    {% elif can_devalidate %}
+        <p><button type="submit" form="modify-song-form" class="song-secondary-action site-action site-action--warning" name="action" value="devalidate_song">{% trans "Dévalider" %}</button></p>
+    {% endif %}
+    {% if song.licensed %}
+        <p><button type="submit" form="modify-song-form" class="song-secondary-action site-action site-action--warning" name="action" value="remove_song_license">{% trans "Supprimer la licence" %}</button></p>
+    {% endif %}
+{% endif %}
