@@ -9,13 +9,11 @@
     <style>@import url("{% static 'css/app_song.css' %}");</style>
 {% endblock %}
 {% block section_nav %}
-    <div class="site-home-media">
-        <picture data-theme-icon="animations" data-theme-alt="{% trans 'Gestion des cibles' %}">
-            <source data-theme-size="512" data-theme-mode="dark" srcset="{% static 'icons/ui/normal/512/dark/animations.png' %}" media="(prefers-color-scheme: dark)">
-            <source data-theme-size="512" data-theme-mode="light" srcset="{% static 'icons/ui/normal/512/light/animations.png' %}" media="(prefers-color-scheme: light)">
-            <img src="{% static 'icons/ui/normal/512/light/animations.png' %}" alt="{% trans 'Gestion des cibles' %}" data-theme-size="512" data-theme-mode="light">
-        </picture>
-    </div>
+    <picture class="site-section-image" data-theme-icon="animations" data-theme-alt="{% trans 'Gestion des cibles' %}">
+        <source data-theme-size="512" data-theme-mode="dark" srcset="{% static 'icons/ui/normal/512/dark/animations.png' %}" media="(prefers-color-scheme: dark)">
+        <source data-theme-size="512" data-theme-mode="light" srcset="{% static 'icons/ui/normal/512/light/animations.png' %}" media="(prefers-color-scheme: light)">
+        <img src="{% static 'icons/ui/normal/512/light/animations.png' %}" alt="{% trans 'Gestion des cibles' %}" data-theme-size="512" data-theme-mode="light">
+    </picture>
 {% endblock %}
 {% block tools_title %}{% trans "Animations" %}{% endblock %}
 {% block page_tools %}

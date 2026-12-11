@@ -38,6 +38,7 @@
     --site-action-radius: 18px;
     --site-mobile-home-image-radius: 16px;
     --site-mobile-app-image-radius: 10px;
+    --site-section-image-radius: 24px;
 }
 
 .site-section-panel .site-panel-header picture {
@@ -48,18 +49,6 @@
 }
 
 .site-section-panel .site-panel-header picture img {
-    display: block;
-    border-radius: inherit;
-}
-
-.site-section-panel .site-home-media picture {
-    display: inline-block;
-    overflow: hidden;
-    border-radius: 24px;
-    line-height: 0;
-}
-
-.site-section-panel .site-home-media img {
     display: block;
     border-radius: inherit;
 }

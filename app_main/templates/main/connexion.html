@@ -37,28 +37,26 @@
 
 {% block section_nav %}
     {% if page_mode == "account" %}
-        <div class="site-home-media">
-            <picture data-theme-icon="account" data-theme-alt="{{ request.user.username }}">
-                <source
-                    data-theme-size="512"
-                    data-theme-mode="dark"
-                    srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
-                    media="(prefers-color-scheme: dark)"
-                >
-                <source
-                    data-theme-size="512"
-                    data-theme-mode="light"
-                    srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
-                    media="(prefers-color-scheme: light)"
-                >
-                <img
-                    src="{% static 'icons/ui/normal/512/light/account.png' %}"
-                    alt="{{ request.user.username }}"
-                    data-theme-size="512"
-                    data-theme-mode="light"
-                >
-            </picture>
-        </div>
+        <picture class="site-section-image" data-theme-icon="account" data-theme-alt="{{ request.user.username }}">
+            <source
+                data-theme-size="512"
+                data-theme-mode="dark"
+                srcset="{% static 'icons/ui/normal/512/dark/account.png' %}"
+                media="(prefers-color-scheme: dark)"
+            >
+            <source
+                data-theme-size="512"
+                data-theme-mode="light"
+                srcset="{% static 'icons/ui/normal/512/light/account.png' %}"
+                media="(prefers-color-scheme: light)"
+            >
+            <img
+                src="{% static 'icons/ui/normal/512/light/account.png' %}"
+                alt="{{ request.user.username }}"
+                data-theme-size="512"
+                data-theme-mode="light"
+            >
+        </picture>
     {% endif %}
 {% endblock %}
 

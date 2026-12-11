@@ -1030,15 +1030,33 @@ body.lss-messagebox-open {
     border-radius: inherit;
 }
 
-.site-section-panel .site-home-media picture {
-    display: inline-block;
+.site-section-panel > .site-panel-header:has(+ .site-section-image) {
+    margin-bottom: 8px;
+}
+
+.site-section-panel > .site-section-image {
+    display: block;
+    /* The former frame used 14px of padding and a 1px border on each side. */
+    width: calc((100% - 30px) * 2 / 3);
+    margin-inline: auto;
+}
+
+.site-section-image.site-language-hero {
+    --site-section-image-default-radius: 24px;
+    max-width: calc(220px * 2 / 3);
+}
+
+.site-section-panel :is(picture.site-section-image, .site-section-image picture) {
+    display: block;
     overflow: hidden;
-    border-radius: 24px;
+    border-radius: var(--site-section-image-radius, var(--site-section-image-default-radius, var(--site-radius-md)));
     line-height: 0;
 }
 
-.site-section-panel .site-home-media img {
+.site-section-panel .site-section-image img {
     display: block;
+    width: 100%;
+    height: auto;
     border-radius: inherit;
 }
 
@@ -1047,13 +1065,13 @@ body.lss-messagebox-open {
     padding: 22px;
 }
 
-.site-section-panel > :not(.site-panel-header):not(style),
+.site-section-panel > :not(.site-panel-header):not(style):not(:where(.site-section-image)),
 .site-tools-panel > :not(.site-panel-header):not(style) {
     display: grid;
     gap: 10px;
 }
 
-.site-section-panel > :not(.site-panel-header):not(style) > *,
+.site-section-panel > :not(.site-panel-header):not(style):not(:where(.site-section-image)) > *,
 .site-tools-panel > :not(.site-panel-header):not(style) > * {
     padding: 12px 14px;
     border: 1px solid var(--site-line);
@@ -2190,7 +2208,7 @@ body.lss-messagebox-open {
         color: #ffbf66;
     }
 
-    .site-section-panel > :not(.site-panel-header):not(style) > *,
+    .site-section-panel > :not(.site-panel-header):not(style):not(:where(.site-section-image)) > *,
     .site-tools-panel > :not(.site-panel-header):not(style) > *,
     .site-mobile-side > :not(.site-panel-header):not(style) > * {
         background: rgba(255, 248, 241, 0.06);
