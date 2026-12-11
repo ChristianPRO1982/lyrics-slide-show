@@ -2637,22 +2637,66 @@ class ModifySongViewTests(TestCase):
         self.assertFalse(self.song.licensed)
         self.assertEqual(guest.get(song_url).status_code, 200)
 
-    def test_member_sees_read_only_license_and_cannot_change_it(self):
+    def test_member_cannot_see_or_use_moderation_controls(self):
         self._login()
         self.song.licensed = True
         self.song.save(update_fields=["licensed"])
         edit_url = reverse("modify_song", args=[self.song.pk])
         response = self.client.get(edit_url)
-        self.assertContains(
-            response,
-            '<input id="song-licensed-edit" name="licensed" form="modify-song-form" '
-            'type="checkbox" value="1" aria-describedby="song-licensed-help" checked disabled>',
-            html=True,
+        self.assertNotContains(response, 'id="song-licensed-edit"')
+        self.assertNotContains(response, 'id="song-status-validated-edit"')
+        for action in ("validate_song", "devalidate_song", "remove_song_license"):
+            self.assertNotContains(response, f'value="{action}"')
+            self.assertEqual(
+                self.client.post(edit_url, {"action": action}).status_code, 404
+            )
+        response = self.client.post(
+            edit_url, self._base_payload() | {"licensed": "0", "status_validated": "1"}
         )
-        response = self.client.post(edit_url, self._base_payload() | {"licensed": "0"})
         self.assertEqual(response.status_code, 302)
         self.song.refresh_from_db()
         self.assertTrue(self.song.licensed)
+        self.assertEqual(self.song.status, SongStatus.NOT_VALIDATED)
+
+    def test_moderation_shortcuts_save_edits_on_both_panels(self):
+        self._login(is_admin=True)
+        self.song.licensed = True
+        self.song.save(update_fields=["licensed"])
+        edit_url = reverse("modify_song", args=[self.song.pk])
+        song_url = reverse("song", args=[self.song.pk])
+        response = self.client.get(edit_url)
+        self.assertContains(response, 'value="validate_song"', count=2)
+        self.assertContains(response, 'value="remove_song_license"', count=2)
+        self.assertNotContains(response, 'value="devalidate_song"')
+
+        payload = self._base_payload()
+        response = self.client.post(edit_url, payload | {"action": "validate_song"})
+        self.assertRedirects(response, edit_url, fetch_redirect_response=False)
+        self.song.refresh_from_db()
+        self.verse_1.refresh_from_db()
+        self.assertEqual(self.song.status, SongStatus.VALIDATED)
+        self.assertIn("Couplet 1", self.verse_1.text)
+        response = self.client.get(edit_url)
+        self.assertContains(response, 'value="devalidate_song"', count=2)
+        self.assertNotContains(response, 'value="validate_song"')
+
+        response = self.client.post(
+            edit_url,
+            payload
+            | {
+                "action": "remove_song_license",
+                "description": "Description éditée",
+                "licensed": "1",
+                "status_validated": "1",
+            },
+        )
+        self.assertRedirects(response, edit_url, fetch_redirect_response=False)
+        self.song.refresh_from_db()
+        self.assertFalse(self.song.licensed)
+        self.assertEqual(self.song.status, SongStatus.VALIDATED)
+        self.assertEqual(self.song.description, "Description éditée")
+        self.assertNotContains(self.client.get(edit_url), 'value="remove_song_license"')
+        self.assertNotContains(Client().get(song_url), ">📄</span>")
 
     def test_member_can_access_unvalidated_song(self):
         self._login()

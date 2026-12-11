@@ -1105,7 +1105,7 @@ def _build_modify_song_context(
         "is_favorite": _is_song_favorite(song.song_id, member_id),
         "can_edit": _can_edit_song(request.user, song),
         "can_devalidate": _can_devalidate_song(request.user, song),
-        "can_edit_license": _is_moderator(request.user),
+        "can_moderate_song": _is_moderator(request.user),
         "can_manage_prefix_catalog": _is_moderator(request.user),
         "modify_prefixes_url": reverse("modify_prefixes"),
         "official_prefixes": official_prefixes,
@@ -1139,11 +1139,15 @@ def _build_modify_song_context(
     }
 
 
-def _update_song_from_form(song: Song, request: HttpRequest) -> None:
+def _update_song_from_form(
+    song: Song, request: HttpRequest, *, action: str = ""
+) -> None:
     song.title = _normalize_inline_text(request.POST.get("title"))
     song.subtitle = _normalize_inline_text(request.POST.get("subtitle"))
     song.description = _normalize_multiline_text(request.POST.get("description"))
-    validated_checked = _is_truthy(request.POST.get("status_validated"))
+    validated_checked = action == "validate_song" or _is_truthy(
+        request.POST.get("status_validated")
+    )
 
     parsed_blocks = _parse_song_blocks(request.POST)
     active_blocks = _recalculate_song_blocks(
@@ -1155,7 +1159,7 @@ def _update_song_from_form(song: Song, request: HttpRequest) -> None:
     )
     existing_by_id = {verse.verse_id: verse for verse in song.verses.all()}
     song_update_fields = ["title", "subtitle", "description", "slide_display_mode"]
-    licensed = request.POST.get("licensed")
+    licensed = "0" if action == "remove_song_license" else request.POST.get("licensed")
     if _is_moderator(request.user) and licensed in {"0", "1"}:
         song.licensed = licensed == "1"
         song_update_fields.append("licensed")
@@ -2418,6 +2422,23 @@ def modify_song(request: HttpRequest, song_id: int) -> HttpResponse:
                     "Impossible de dévalider ce chant tant qu'il reste des demandes de modification non lues."
                 ),
             )
+            return redirect("modify_song", song_id=song_object.song_id)
+
+        if action in {"validate_song", "remove_song_license"}:
+            if not _is_moderator(request.user):
+                raise Http404
+            with transaction.atomic():
+                locked_song = get_object_or_404(
+                    Song.objects.select_for_update(), pk=song_object.pk
+                )
+                if (
+                    action == "validate_song"
+                    and locked_song.status != SongStatus.NOT_VALIDATED
+                ):
+                    raise Http404
+                if action == "remove_song_license" and not locked_song.licensed:
+                    raise Http404
+                _update_song_from_form(locked_song, request, action=action)
             return redirect("modify_song", song_id=song_object.song_id)
 
         if not _can_edit_song(request.user, song_object):

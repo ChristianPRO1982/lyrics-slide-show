@@ -314,6 +314,7 @@ Règles actuelles :
 - toggle favori : authentifié
 - modification du statut : modérateur ; l’admin hérite de ce droit
 - modification de la licence depuis `modify_song` : modérateur ou admin, indépendamment du statut de validation
+- depuis `modify_song`, les actions `Valider` et `Supprimer la licence` sont réservées aux modérateurs et admins et enregistrent le formulaire dans la même transaction que l’action
 - gestion du référentiel officiel des préfixes : modérateur ; l’admin hérite de ce droit
 - `Admin` hérite toujours des droits `Moderator`
 - en cas de concurrence, le backend refait toujours la vérification au `GET` utile et surtout au `POST`
