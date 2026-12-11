@@ -1084,6 +1084,37 @@ body.lss-messagebox-open {
     margin-top: 10px;
 }
 
+@media (width > 980px) {
+    .site-tools-panel :is(a[href], button):not(:where(.site-panel-header *, .site-home-markdown *)) {
+        min-width: 0;
+        max-width: 100%;
+        padding: 4px 8px;
+        font-size: calc(1em - 1pt);
+        overflow-wrap: anywhere;
+    }
+
+    .site-tools-panel .site-action {
+        min-height: 2rem;
+    }
+
+    .site-tools-panel > :not(.site-panel-header):has(> :is(a[href], button)) {
+        gap: 4px;
+    }
+
+    .site-tools-panel > :not(.site-panel-header):not(style) + :is(
+        a[href],
+        button,
+        :has(> :is(a[href], button))
+    ),
+    .site-tools-panel > :is(
+        a[href],
+        button,
+        :not(.site-panel-header):has(> :is(a[href], button))
+    ) + :not(.site-panel-header):not(style) {
+        margin-top: 4px;
+    }
+}
+
 .site-tools-panel > :not(.site-panel-header):not(style) > hr,
 .site-mobile-side > :not(.site-panel-header):not(style) > hr,
 .site-tools-panel > :not(.site-panel-header):not(style) > * > hr,
