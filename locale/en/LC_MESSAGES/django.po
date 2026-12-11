@@ -6019,3 +6019,6 @@ msgstr "English"
 
 #~ msgid "⌨️👈 in upper or lower case"
 #~ msgstr "⌨️👈 in upper or lower case"
+
+msgid "Enregistrer les métadonnées"
+msgstr "Save metadata"
