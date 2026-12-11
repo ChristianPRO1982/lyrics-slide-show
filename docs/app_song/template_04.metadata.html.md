@@ -39,6 +39,7 @@ Cette page n’est pas une page de lecture.
   - genres
   - artistes
   - groupes de musique
+- une colonne sans élément reste vide
 - quand `can_edit=false`, les champs sont readonly/disabled et le transfert est inactif
 
 ## Contrat d’interface (variables attendues)

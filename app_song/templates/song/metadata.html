@@ -136,8 +136,6 @@
                                 {% if can_edit %}<input type="hidden" name="genre_ids" value="{{ item.id }}" form="metadata-form">{% endif %}
                                 {{ item.label }}
                             </li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -146,8 +144,6 @@
                     <ul data-meta-transfer-target style="min-height: 5em; max-height: 15em; overflow-y: auto;">
                         {% for item in metadata_genres_available %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">{{ item.label }}</li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -171,8 +167,6 @@
                                 {% if can_edit %}<input type="hidden" name="artist_ids" value="{{ item.id }}" form="metadata-form">{% endif %}
                                 {{ item.label }}
                             </li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -181,8 +175,6 @@
                     <ul data-meta-transfer-target style="min-height: 5em; max-height: 15em; overflow-y: auto;">
                         {% for item in metadata_artists_available %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">{{ item.label }}</li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -206,8 +198,6 @@
                                 {% if can_edit %}<input type="hidden" name="band_ids" value="{{ item.id }}" form="metadata-form">{% endif %}
                                 {{ item.label }}
                             </li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
@@ -216,8 +206,6 @@
                     <ul data-meta-transfer-target style="min-height: 5em; max-height: 15em; overflow-y: auto;">
                         {% for item in metadata_bands_available %}
                             <li data-meta-transfer-item data-id="{{ item.id }}" class="song-tag-badge">{{ item.label }}</li>
-                        {% empty %}
-                            <li><em>-</em></li>
                         {% endfor %}
                     </ul>
                 </div>
